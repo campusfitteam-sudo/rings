@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rings fantasy sports</title>
+<meta name="claude:search" content="Landing page for Rings, a free multi-sport fantasy and bracket app where one league competes across NFL, college football, NBA, MLB and men's and women's college basketball all year. Visitors explore a year-round sports calendar, try an interactive league standings demo with adjustable sport weights, browse game formats and download the free app. Bold blue and gold sports styling with championship ring illustrations, like a fantasy football or March Madness bracket site.">
+<link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/icons/icon-180.png">
+<meta name="theme-color" content="#1747c9">
+<meta name="description" content="Rings: free bracket picks for the NFL playoffs and March Madness, with leagues and championship rings. Fantasy for every major sport is on the way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#121316,#f2f1ee);--soft:light-dark(#5b5f68,#a9acb3);
+--line:light-dark(#e4e2dd,#2a2c31);--card:light-dark(#f6f4ef,#17191d);
+--blue:#1747c9;--blue2:light-dark(#0f35a3,#0c2a80);--gold:#f5b800;--gold2:#c98d00;--night:#121316}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:60ch}
+.sub{color:var(--soft);max-width:62ch;margin-top:14px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 17px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1a1300}.btn.gold:hover{background:#ffcb2e}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}.btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;padding:0 max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.15)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font:800 30px "Barlow Condensed",sans-serif;text-decoration:none;letter-spacing:.5px}
+.logo svg{width:34px;height:34px}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600}
+nav .links a{text-decoration:none;opacity:.9}nav .links a:hover{opacity:1;text-decoration:underline}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-12vw;top:-18vw;width:62vw;height:62vw;border-radius:50%;border:5vw solid rgba(255,255,255,.06)}
+.hero::after{content:"";position:absolute;left:-10vw;bottom:-30vw;width:50vw;height:50vw;border-radius:50%;border:3vw solid rgba(245,184,0,.08)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .lead{margin-top:20px;color:#e3eaff}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.nowlive{margin-top:22px;background:rgba(0,0,0,.18);border-radius:14px;padding:10px 14px;font-size:16px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{background:rgba(0,0,0,.2);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* phone */
+.stage{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
+.phone{width:min(330px,100%);background:#0c0d10;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #2b2d33;position:relative;z-index:2}
+.screen{background:#f7f5f0;color:#121316;border-radius:34px;overflow:hidden}
+.scr-top{background:#121316;color:#fff;padding:16px 18px 14px}
+.notch{width:90px;height:22px;background:#0c0d10;border-radius:0 0 14px 14px;margin:-16px auto 10px}
+.scr-top small{opacity:.7;font-size:13px}
+.scr-top b{display:block;font:800 26px "Barlow Condensed",sans-serif}
+.live{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#1747c9;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.case{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:12px 14px 6px}
+.case div{text-align:center;font-size:13px;font-weight:600;color:#5b5f68}
+.case svg{width:100%;height:auto;display:block}
+.case .off svg{filter:grayscale(1);opacity:.35}
+.stand{padding:6px 14px 18px}
+.stand .row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 10px;border-radius:12px;font-weight:600;font-size:15px}
+.stand .row:nth-child(1){background:#121316;color:#fff}
+.stand .row em{font-style:normal;color:#5b5f68;font-size:13px;display:block;font-weight:500}
+.stand .row:nth-child(1) em{color:#b9bcc3}
+.stand .pts{font:800 20px "Barlow Condensed",sans-serif}
+.bigring{position:absolute;width:min(230px,48%);right:-4%;top:-6%;z-index:1;transform:rotate(14deg);filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.bigring2{position:absolute;width:min(150px,30%);left:0;bottom:2%;z-index:3;transform:rotate(-16deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.note{font-size:13px;opacity:.75;margin-top:10px}
+
+/* rings section */
+.ringgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.ringgrid article{background:var(--card);border-radius:20px;padding:18px 16px 20px;text-align:center}
+.ringgrid svg{width:min(120px,100%);height:auto}
+.ringgrid b{display:block;font:800 26px "Barlow Condensed",sans-serif;margin-top:6px}
+.ringgrid span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+@media(max-width:980px){.ringgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.ringgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* calendar */
+.cal{background:var(--night);color:#f2f1ee}
+.cal .sub{color:#b9bcc3}
+.months,.track{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.months{margin-top:36px;color:#8d9099;font-size:13px;font-weight:600}
+.months .m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.track{padding:9px 0;border-top:1px solid #26282e}
+.track b{font:700 19px "Barlow Condensed",sans-serif}
+.lane{position:relative;height:26px;background:#1b1d22;border-radius:8px}
+.seg{position:absolute;top:0;bottom:0;border-radius:6px}
+.seg.p{background:var(--gold)!important}
+.today{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:15px;color:#d5d6da}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:4px;vertical-align:middle;margin-right:8px}
+.livenow{margin-top:30px;background:#1b1d22;border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.livenow strong{font:800 24px "Barlow Condensed",sans-serif;color:var(--gold)}
+.livenow span{background:#26282e;border-radius:999px;padding:5px 12px;font-weight:600;font-size:15px}
+@media(max-width:560px){.months,.track{grid-template-columns:72px minmax(0,1fr)}.track b{font-size:16px}.months .m span:nth-child(even){visibility:hidden}}
+
+/* league demo */
+.demo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);margin-top:40px;align-items:start}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:22px;padding:22px}
+.panel h3{margin-bottom:6px}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:12px;align-items:center;min-height:44px}
+.sl label{font-weight:600}
+.sl output{font:800 20px "Barlow Condensed",sans-serif;text-align:right}
+input[type=range]{width:100%;accent-color:var(--blue);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.presets button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.presets button:hover{border-color:var(--blue)}
+.board .r{display:grid;grid-template-columns:34px minmax(0,150px) minmax(0,1fr) 54px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.board .r:first-of-type{border-top:0}
+.board .n{font:800 26px "Barlow Condensed",sans-serif;color:var(--soft)}
+.board .r.lead1 .n{color:var(--blue)}
+.board .who b{display:block}.board .who small{color:var(--soft);font-size:13px}
+.bar{height:14px;background:light-dark(#e7e4dd,#26282e);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .35s}
+.board .r.lead1 .bar i{background:var(--blue)}
+.board .s{font:800 24px "Barlow Condensed",sans-serif;text-align:right}
+.crown{display:inline-block;background:var(--gold);color:#1a1300;font-size:13px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+@media(max-width:520px){.board .r{grid-template-columns:28px minmax(0,1fr) 48px}.board .bar{grid-column:2/4}.board .s{grid-row:1;grid-column:3}}
+
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.formats article{border:1.5px solid var(--line);border-radius:20px;padding:22px 20px}
+.formats svg{width:44px;height:44px;margin-bottom:14px}
+.formats p{color:var(--soft);margin-top:8px;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);margin-top:12px}
+@media(max-width:1000px){.formats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.formats{grid-template-columns:minmax(0,1fr)}}
+
+/* IQ + social */
+.gold-band{background:var(--gold);color:#1a1300}
+.gold-band .sub{color:#4a3800}
+.iq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.iq{grid-template-columns:minmax(0,1fr)}}
+.iqcard{background:#121316;color:#f2f1ee;border-radius:26px;padding:26px;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.iqhead{display:flex;align-items:center;gap:18px}
+.dial{width:110px;height:110px;flex:none}
+.iqhead b{font:800 30px "Barlow Condensed",sans-serif;display:block}
+.iqhead small{color:#b9bcc3}
+.iqrows{margin-top:18px;display:grid;gap:10px}
+.iqrows div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.iqrows .bar{background:#26282e}.iqrows .bar i{background:var(--gold)}
+.iqrows span:last-child{text-align:right;font:800 20px "Barlow Condensed",sans-serif}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.feat article{background:var(--card);border-radius:20px;padding:24px}
+.feat p{color:var(--soft);margin-top:8px}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}}
+.roast{background:var(--blue);color:#fff;border-radius:20px;padding:22px;margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.roast big{font:800 54px/1 "Barlow Condensed",sans-serif}
+.roast p{font-size:18px;font-weight:600}
+.roast small{display:block;opacity:.8;font-weight:500;font-size:14px;margin-top:4px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px;max-width:900px}
+@media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1.5px solid var(--line);border-radius:24px;padding:28px}
+.plan.pro{background:var(--night);color:#f2f1ee;border-color:var(--night)}
+.price{font:800 56px/1 "Barlow Condensed",sans-serif;margin:12px 0 4px}
+.price small{font-size:20px;font-weight:600;opacity:.7}
+.plan ul{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:10px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 4px var(--bg)}
+.plan.pro li::before{background:var(--gold);box-shadow:inset 0 0 0 4px var(--night)}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 22px "Barlow Condensed",sans-serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--blue);font-size:28px;line-height:.8}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:16px;max-width:70ch}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+/* join */
+.join{background:var(--blue);color:#fff;text-align:center}
+.join .lead{margin:16px auto 0;color:#e3eaff}
+.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:8px 20px;border-radius:14px;background:#0c0d10;color:#fff;text-decoration:none;font:700 19px Barlow,sans-serif;text-align:left;line-height:1.1}
+.store:hover{background:#000}
+.store svg{width:26px;height:26px;flex:none}
+.store small{display:block;font-size:13px;font-weight:500;opacity:.8}
+footer{background:var(--night);color:#b9bcc3}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .logo{color:#fff}
+footer nav{all:unset;display:flex;flex-wrap:wrap;gap:18px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.fine{font-size:13px;margin-top:22px;max-width:1240px;margin-inline:auto;color:#8d9099}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo-top"><span class="lr"></span>Rings</a>
+    <div class="links">
+      <a href="#rings">How it works</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#league">Omni-League</a>
+      <a href="#formats">Game modes</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn gold" href="app/">Play free</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Win the whole sports year, not just one season.</h1>
+      <p class="lead">Rings is fantasy and bracket picks for every major sport in one league that never ends. Draft your NFL team in September, fill out both March Madness brackets in March, call the NBA Finals in June, and take home a ring for every sport you win.</p>
+      <div class="cta">
+        <a class="btn gold" href="app/">Play brackets now</a>
+        <a class="btn ghost" href="#league">Try the league demo</a>
+      </div>
+      <p class="nowlive"><b>Live now:</b> NFL playoff and 2027 March Madness brackets, with leagues and rings. Season-long fantasy and the full Omni-League arrive next season.</p>
+      <div class="chips"><span>NFL</span><span>College football</span><span>NBA</span><span>MLB</span><span>Men's college hoops</span><span>Women's college hoops</span></div>
+    </div>
+    <div class="stage">
+      <div class="bigring" id="hr1"></div>
+      <div class="bigring2" id="hr2"></div>
+      <div class="phone" aria-label="Rings app preview">
+        <div class="screen">
+          <div class="scr-top">
+            <div class="notch"></div>
+            <small>Omni-League · Season 2026–27</small>
+            <b>The Group Chat</b>
+            <span class="live"><i></i>Live: NFL Week 16 · CFP first round</span>
+          </div>
+          <div class="case" id="phonecase"></div>
+          <div class="stand">
+            <div class="row"><span>1</span><span>Marcus<em>3 rings · 1,412 pts</em></span><span class="pts">1st</span></div>
+            <div class="row"><span>2</span><span>Dani<em>2 rings · 1,388 pts</em></span><span class="pts">2nd</span></div>
+            <div class="row"><span>3</span><span>You<em>2 rings · 1,351 pts</em></span><span class="pts">3rd</span></div>
+            <div class="row"><span>4</span><span>Theo<em>1 ring · 1,290 pts</em></span><span class="pts">4th</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="rings">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Six sports. Six rings. One champion of everything.</h2>
+      </div>
+      <p class="sub">Each sport is a segment of your league with its own winner, who earns that sport's ring. Every segment also feeds one season-long standings table. Whoever leads it when the last pitch of the World Series is thrown takes the Omni Crown.</p>
+    </div>
+    <div class="ringgrid" id="ringgrid"></div>
+  </div>
+</section>
+
+<section class="band cal" id="calendar">
+  <div class="wrap">
+    <h2>There's always a game on.</h2>
+    <p class="sub">Most fantasy apps go quiet for half the year. On Rings the seasons overlap, so your league always has a live race. Playoffs and tournaments switch you into bracket mode.</p>
+    <div class="months"><span></span><div class="m" id="months"></div></div>
+    <div id="tracks"></div>
+    <div class="legend"><span><i style="background:#5a6070"></i>Season-long fantasy</span><span><i style="background:var(--gold)"></i>Bracket and playoff picks</span><span><i style="background:#fff;width:3px"></i>Today</span></div>
+    <div class="livenow"><strong>Live today</strong><span id="livelist"></span></div>
+    <p class="note">Season dates are approximate and shift a little each year.</p>
+  </div>
+</section>
+
+<section class="band" id="league">
+  <div class="wrap">
+    <div class="split">
+      <h2>Your league, your rules. Weight every sport.</h2>
+      <p class="sub">Some groups live for football. Others only care about March. The commissioner decides how much each sport counts toward the Omni Crown. Drag the sliders and watch the standings change.</p>
+    </div>
+    <div class="demo">
+      <div class="panel">
+        <h3>Commissioner settings</h3>
+        <p class="sub" style="margin-top:0;font-size:15px">How much each sport counts</p>
+        <div id="sliders" style="margin-top:10px"></div>
+        <div class="presets" id="presets"></div>
+      </div>
+      <div class="panel">
+        <h3>Omni-League standings</h3>
+        <p class="sub" style="margin-top:0;font-size:15px">Weighted score out of 100</p>
+        <div class="board" id="board" style="margin-top:10px"></div>
+        <p class="note">Sample league with made-up players and scores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="formats" style="padding-top:0">
+  <div class="wrap">
+    <h2>More ways to play than any app out there.</h2>
+    <p class="sub">Brackets are live now. The rest of these game modes roll out over the coming seasons, so every week, every round and every upset is worth something.</p>
+    <div class="formats" id="formats-grid"></div>
+  </div>
+</section>
+
+<section class="band gold-band" id="iq">
+  <div class="wrap iq">
+    <div>
+      <h2>Prove you actually know ball.</h2>
+      <p class="sub">Your Sports IQ is a skill rating, similar to a chess rating, built from every pick, draft and lineup decision you make. A rating for each sport rolls up into one overall number. Lucky weeks barely move it. Calling the 12-over-5 upset does.</p>
+      <ul style="margin:22px 0 0;padding-left:20px;display:grid;gap:8px;font-weight:600">
+        <li>Public leaderboards by sport, school, state and friend group</li>
+        <li>Badges for perfect rounds, sweeps and bold calls</li>
+        <li>Higher ratings unlock invite-only skill leagues</li>
+      </ul>
+    </div>
+    <div class="iqcard">
+      <div class="iqhead">
+        <svg class="dial" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#26282e" stroke-width="12"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#f5b800" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="69" transform="rotate(-90 60 60)"/>
+          <text x="60" y="68" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="30">1847</text>
+        </svg>
+        <div><b>Sports IQ 1847</b><small>Top 8% of all players · up 36 this month</small></div>
+      </div>
+      <div class="iqrows" id="iqrows"></div>
+      <p class="note" style="color:#8d9099">Example profile</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="social">
+  <div class="wrap">
+    <h2>Built for the group chat.</h2>
+    <p class="sub">Trash talk counts as a feature. Rings gives your league plenty to talk about and hands you shareable cards for every win, every loss and every busted bracket.</p>
+    <div class="feat" id="feat"></div>
+    <div class="roast">
+      <big>14 min</big>
+      <p>That's how long Jake's men's bracket survived. A new record for the Group Chat.<small>Auto-generated roast card · tap to share</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <h2>Free to play. Always.</h2>
+    <p class="sub">Every league, bracket and game mode is free. Pro adds deeper tools for people who want an edge. No betting and no real-money wagering, ever.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Rings</h3>
+        <div class="price">$0</div>
+        <p style="color:var(--soft)">Everything you need to run a league all year</p>
+        <ul>
+          <li>Unlimited leagues and Omni-Leagues</li>
+          <li>Brackets for every playoff and tournament</li>
+          <li>All game modes and Sports IQ rating</li>
+          <li>League chat and shareable cards</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Rings Pro</h3>
+        <div class="price">$4.99<small> / month</small></div>
+        <p style="color:#b9bcc3">For people who take bragging rights seriously</p>
+        <ul>
+          <li>AI draft assistant and trade analyzer</li>
+          <li>Upset meter and bracket simulator</li>
+          <li>"Why you lost" weekly breakdowns</li>
+          <li>Custom scoring, trophies and league themes</li>
+          <li>Ad-free</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="color:var(--soft)">Pro is planned for later. Everything live today is free.</p>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>Can I join just one sport?</summary><p>Yes. Every sport also runs as its own standalone league or bracket. The Omni-League is optional, though once your friends see the rings, they'll probably want in.</p></details>
+      <details><summary>What happens when my bracket busts?</summary><p>Second-chance brackets open after the first weekend and again before the Sweet 16, so you're never out by Friday night. Second-chance scores go on a separate leaderboard.</p></details>
+      <details><summary>Are women's college basketball and men's college basketball both included?</summary><p>Yes, as full sports with their own fantasy leagues, brackets and rings. The women's tournament isn't an afterthought here.</p></details>
+      <details><summary>What about the NHL, soccer or golf?</summary><p>We're launching with the six sports above. The NHL playoffs, the World Cup and golf majors are next on the list as bracket and pick'em events.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. There's no invite, no waitlist and no paywall on any league, bracket or game mode. Pro is optional and only adds extra tools.</p></details>
+      <details><summary>Is there betting or real money?</summary><p>No. Rings is free to play with no wagering and no cash prizes. You play for rings, rating and bragging rights.</p></details>
+      <details><summary>Can my school or club run a league?</summary><p>Yes. Campus leagues let dorms, teams, clubs and alumni groups compete, with school-vs-school leaderboards during rivalry week and March Madness.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <h2>Start your league today. It's free.</h2>
+    <p class="lead">No invite, no waitlist and no download. Open Rings, fill out your brackets and send your league link to the group chat.</p>
+    <div class="stores">
+      <a class="btn gold" href="app/">Play brackets now</a>
+    </div>
+    <p class="note">On your phone, open Rings and choose Add to Home Screen to keep it with your apps.</p>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:40px">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="lr"></span>Rings</a>
+    <nav aria-label="Footer">
+      <a href="#rings">How it works</a><a href="#calendar">Calendar</a><a href="#league">Omni-League</a><a href="#formats">Game modes</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="legal/terms.html">Terms</a><a href="legal/privacy.html">Privacy</a>
+    </nav>
+  </div>
+  <p class="fine">Rings is a free-to-play sports picks game. It is not affiliated with or endorsed by the NFL, NBA, MLB or NCAA. No wagering or real-money prizes.</p>
+</footer>
+
+<script>
+{
+const SP=[
+ {k:'nfl',n:'NFL',c:'#2a5bd7',d:'Season-long fantasy, playoff bracket, Super Bowl pick'},
+ {k:'cfb',n:'NCAAF',c:'#e8730c',d:'Fantasy, weekly pick\u2019em, bowl and CFP brackets'},
+ {k:'nba',n:'NBA',c:'#d62828',d:'Fantasy, play-in and playoff brackets, Finals call'},
+ {k:'mlb',n:'MLB',c:'#1d3557',d:'Fantasy, postseason bracket, World Series pick'},
+ {k:'mcb',n:'Men\u2019s CBB',c:'#0d8a7a',d:'Fantasy, conference tournaments, March Madness'},
+ {k:'wcb',n:'Women\u2019s CBB',c:'#c2185b',d:'Fantasy, conference tournaments, March Madness'}
+];
+let uid=0;
+const ring=(gem,label)=>{const i=uid++;return `<svg viewBox="0 0 120 120" role="img" aria-label="${label||'Championship ring'}">
+<defs><linearGradient id="gd${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#a87300"/></linearGradient>
+<radialGradient id="gm${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${gem}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>
+<ellipse cx="60" cy="112" rx="34" ry="5" fill="#000" opacity=".15"/>
+<circle cx="60" cy="74" r="32" fill="none" stroke="url(#gd${i})" stroke-width="13"/>
+<circle cx="60" cy="74" r="25" fill="none" stroke="#7a5400" stroke-width="1.5" opacity=".5"/>
+<path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#gd${i})" stroke="#a87300" stroke-width="1.5"/>
+<path d="M34 33 Q60 20 86 33" fill="none" stroke="#fff6cc" stroke-width="2" opacity=".8"/>
+<circle cx="60" cy="39" r="13" fill="url(#gm${i})" stroke="#fff2b0" stroke-width="2.5"/>
+${[38,46,74,82].map(x=>`<circle cx="${x}" cy="${x<60?43:43}" r="2.2" fill="#fff" opacity=".9"/>`).join('')}
+</svg>`};
+const $=id=>document.getElementById(id);
+
+document.querySelectorAll('.lr').forEach(e=>e.innerHTML=ring('#d62828','Rings logo'));
+$('hr1').innerHTML=ring('#d62828','NBA ring');
+$('hr2').innerHTML=ring('#c2185b','Women\u2019s college basketball ring');
+const won=[1,1,0,0,0,0];
+$('phonecase').innerHTML=SP.map((s,i)=>`<div class="${won[i]?'':'off'}">${ring(s.c,s.n+(won[i]?' ring won':' ring not yet won'))}${s.n.replace('\u2019s CBB','')}</div>`).join('');
+$('ringgrid').innerHTML=SP.map(s=>`<article>${ring(s.c,s.n+' ring')}<b>${s.n}</b><span>${s.d}</span></article>`).join('');
+
+/* calendar */
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CUM=[0,31,59,90,120,151,181,212,243,273,304,334];
+const doy=(m,d)=>CUM[m-1]+d-1;
+$('months').innerHTML=MO.map(m=>`<span>${m}</span>`).join('');
+const CAL=[
+ {n:'NFL',c:'#2a5bd7',s:[9,4],e:[2,9],p:[[1,10],[2,9]]},
+ {n:'NCAAF',c:'#e8730c',s:[8,23],e:[1,20],p:[[12,6],[1,20]]},
+ {n:'NBA',c:'#d62828',s:[10,21],e:[6,20],p:[[4,14],[6,20]]},
+ {n:'MLB',c:'#1d3557',s:[3,26],e:[11,1],p:[[9,29],[11,1]]},
+ {n:'Men\u2019s CBB',c:'#0d8a7a',s:[11,3],e:[4,6],p:[[3,3],[4,6]]},
+ {n:'Women\u2019s CBB',c:'#c2185b',s:[11,3],e:[4,5],p:[[3,3],[4,5]]}
+];
+const pieces=(a,b)=>{const x=doy(...a),y=doy(...b);return y>=x?[[x,y]]:[[x,364],[0,y]]};
+const seg=(r,cls,col)=>`<span class="seg ${cls}" style="left:${r[0]/365*100}%;width:${(r[1]-r[0]+1)/365*100}%;background:${col}"></span>`;
+const now=new Date(),tday=CUM[now.getMonth()]+now.getDate()-1;
+const inR=(rs)=>rs.some(r=>tday>=r[0]&&tday<=r[1]);
+$('tracks').innerHTML=CAL.map(t=>{const all=pieces(t.s,t.e),pl=pieces(...t.p);
+ return `<div class="track"><b>${t.n}</b><div class="lane">${all.map(r=>seg(r,'',t.c)).join('')}${pl.map(r=>seg(r,'p','')).join('')}<span class="today" style="left:${tday/365*100}%"></span></div></div>`}).join('');
+const live=CAL.filter(t=>inR(pieces(t.s,t.e))).map(t=>t.n+(inR(pieces(...t.p))?' (bracket mode)':''));
+$('livelist').outerHTML=live.length?live.map(x=>`<span>${x}</span>`).join(''):'<span>Offseason draft prep</span>';
+
+/* league demo */
+const PL=[
+ {n:'Marcus',t:'Lives for Sundays',s:[94,71,62,55,58,40]},
+ {n:'Dani',t:'Bracket savant',s:[60,58,70,48,96,93]},
+ {n:'You',t:'Steady everywhere',s:[76,74,77,72,73,70]},
+ {n:'Theo',t:'Baseball lifer',s:[52,45,66,97,50,44]},
+ {n:'Priya',t:'Hoops head',s:[58,52,95,50,80,78]},
+ {n:'Jake',t:'Busted in 14 minutes',s:[70,88,48,62,22,55]}
+];
+const PRE={'Balanced':[5,5,5,5,5,5],'Football first':[10,8,3,3,3,3],'March matters':[3,3,4,2,10,10],'Pro sports only':[8,0,8,8,0,0]};
+const state=Object.assign({w:[5,5,5,5,5,5]},window.claude?.hot?.data||{});
+const snap=()=>window.claude?.hot?.snapshot?.(()=>state);
+$('sliders').innerHTML=SP.map((s,i)=>`<div class="sl"><label for="w-${s.k}">${s.n}</label><input type="range" id="w-${s.k}" min="0" max="10" step="1" value="${state.w[i]}"><output id="o-${s.k}">${state.w[i]}</output></div>`).join('');
+$('presets').innerHTML=Object.keys(PRE).map(k=>`<button type="button" data-p="${k}">${k}</button>`).join('');
+const draw=()=>{const tw=state.w.reduce((a,b)=>a+b,0)||1;
+ const rows=PL.map(p=>({...p,v:p.s.reduce((a,x,i)=>a+x*state.w[i],0)/tw})).sort((a,b)=>b.v-a.v);
+ $('board').innerHTML=rows.map((p,i)=>`<div class="r ${i?'':'lead1'}"><span class="n">${i+1}</span><span class="who"><b>${p.n}${i?'':'<span class="crown">Omni Crown</span>'}</b><small>${p.t}</small></span><span class="bar"><i style="width:${p.v}%"></i></span><span class="s">${p.v.toFixed(1)}</span></div>`).join('');
+ SP.forEach((s,i)=>{$('w-'+s.k).value=state.w[i];$('o-'+s.k).textContent=state.w[i]});};
+SP.forEach((s,i)=>$('w-'+s.k).addEventListener('input',e=>{state.w[i]=+e.target.value;draw();snap()}));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.w=[...PRE[b.dataset.p]];draw();snap()});
+draw();
+
+/* formats */
+const ico=p=>`<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--blue)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
+const FM=[
+ {t:'Season-long fantasy',d:'Draft, trade and set lineups in all six sports with deep, customizable scoring.',i:'<path d="M12 30h20M14 30V18l8-6 8 6v12"/>',g:'Coming next season'},
+ {t:'Brackets for everything',d:'March Madness for men and women, plus NFL, NBA and MLB playoffs, the CFP and conference tournaments.',i:'<path d="M10 12h8v8h8M10 32h8v-8h8M26 22h8"/>',g:'Live now'},
+ {t:'Second-chance brackets',d:'Busted on day two? Re-pick after each round on a separate leaderboard and stay in the hunt.',i:'<path d="M30 16a10 10 0 1 0 2 8"/><path d="M30 9v7h-7"/>',g:'No early exits'},
+ {t:'Draft-a-team brackets',d:'Draft teams instead of picking matchups. Every win your teams get scores points, weighted by seed.',i:'<circle cx="16" cy="17" r="4"/><circle cx="28" cy="17" r="4"/><path d="M9 32c1-5 4-7 7-7s6 2 7 7M21 32c1-5 4-7 7-7s6 2 7 7"/>',g:'Fresh take'},
+ {t:'Survivor',d:'Pick one winner a week and never reuse a team. One loss and you\u2019re out. Runs in any sport.',i:'<path d="M22 10v24M14 18l8-8 8 8"/>',g:'Weekly'},
+ {t:'Confidence pick\u2019em',d:'Rank every game by how sure you are. Big confidence on a big upset swings the standings.',i:'<path d="M12 30l6-8 5 4 9-12"/><path d="M27 14h5v5"/>',g:'Weekly'},
+ {t:'Head-to-head duels',d:'Challenge any friend on one game, one weekend or one round, with a rating-based matchup.',i:'<path d="M12 12l20 20M32 12L12 32"/>',g:'Anytime'},
+ {t:'College dynasty',d:'Keep a college roster for years. Players graduate, enter the portal and get recruited.',i:'<path d="M8 18l14-6 14 6-14 6z"/><path d="M14 21v7c4 3 12 3 16 0v-7"/>',g:'Multi-year'}
+];
+$('formats-grid').innerHTML=FM.map(f=>`<article>${ico(f.i)}<h3>${f.t}</h3><p>${f.d}</p><span class="tag">${f.g}</span></article>`).join('');
+
+/* IQ */
+const IQ=[['NFL',88],['NCAAF',72],['NBA',81],['MLB',64],['Men\u2019s CBB',92],['Women\u2019s CBB',85]];
+$('iqrows').innerHTML=IQ.map(([n,v])=>`<div><span>${n}</span><span class="bar"><i style="width:${v}%"></i></span><span>${v}</span></div>`).join('');
+
+/* social */
+const FE=[
+ {t:'League chat and live reactions',d:'Chat with live scores built in, so every touchdown, buzzer-beater and blown lead lands in the thread as it happens.'},
+ {t:'Campus and rivalry leagues',d:'Dorm vs. dorm, alumni vs. alumni, school vs. school. Rivalry week and March get their own leaderboards.'},
+ {t:'Smart tools',d:'An AI draft assistant, trade analyzer, bracket upset meter and a weekly breakdown of exactly why you lost.'}
+];
+$('feat').innerHTML=FE.map(f=>`<article><h3>${f.t}</h3><p>${f.d}</p></article>`).join('');
+
+snap();
+}
+</script>
+</body>
+</html>
