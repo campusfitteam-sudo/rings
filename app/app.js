@@ -21,6 +21,7 @@ const ring = function (gem, label) {
 const GEM = { nfl: '#2a5bd7', ncaam: '#0d8a7a', ncaaw: '#c2185b' };
 document.querySelectorAll('.lr').forEach(function (e) { e.innerHTML = ring('#d62828', 'Rings logo'); });
 if (!Store.demo) $('demo-pill').hidden = true;
+else $('tab-admin').textContent = 'Simulator';
 
 // ---------- UI state ----------
 const hot = window.claude && window.claude.hot;
@@ -77,7 +78,8 @@ function home() {
         '<button class="btn ' + (t.locked ? 'line' : '') + '" type="button" data-act="open" data-t="' + t.id + '">' + label + '</button>' +
         '</article>';
     }).join('') + '</div>' +
-    '<p class="note">NFL seeds are the current playoff picture, and March Madness uses the latest projected fields. Update teams on the Results desk as things change.</p>';
+    '<p class="note">NFL seeds are the current playoff picture, and March Madness uses the latest projected fields. Teams update as the fields are set.</p>' +
+    (Store.demo ? '<p class="note">Preview: your picks and leagues are saved in this browser.</p>' : '');
 }
 
 function bracketView() {
@@ -203,7 +205,9 @@ function leagueView() {
 
 function adminView() {
   const ts = Store.tournaments();
-  return '<div class="intro"><div><h1>Results desk</h1><p>Lock picks when a tournament starts, then enter the winner of each game as it finishes. Every bracket and league rescores right away. Later, a live sports data feed can fill this in automatically.</p></div></div>' +
+  return '<div class="intro"><div><h1>' + (Store.demo ? 'Simulator' : 'Results desk') + '</h1><p>' + (Store.demo
+    ? 'See how scoring works before the real games. Lock picks, then simulate a round or tap winners yourself, and watch your brackets and league rescore. This only changes your own preview.'
+    : 'Lock picks when a tournament starts, then enter the winner of each game as it finishes. Every bracket and league rescores right away.') + '</p></div></div>' +
     '<div class="adm">' + ts.map(function (t) {
       const n = Bracket.count(t, t.results), tot = Bracket.total(t), ch = Bracket.champion(t, t.results);
       return '<article class="ac"><div class="head"><div><h2>' + esc(t.name) + '</h2><p class="note">' + n + ' of ' + tot + ' games final' + (ch != null ? ' · Champion: ' + esc(teamName(t, ch)) : '') + '</p></div>' + statusOf(t) + '</div>' +
@@ -219,7 +223,7 @@ function adminView() {
         '</article>';
     }).join('') + '</div>' +
     (Store.demo ? '<div class="panel" style="margin-top:20px"><h3>Start over</h3><p class="note">Clears your picks, leagues and results in this browser and restores the sample data.</p><div class="row" style="margin-top:12px"><button class="btn ' + (armReset ? 'warn' : 'line') + '" type="button" data-act="reset">' + (armReset ? 'Tap again to erase everything' : 'Reset demo') + '</button></div></div>' : '') +
-    '<p class="note">In the live version, only you (the Rings admin) see this tab.</p>';
+    (Store.demo ? '' : '<p class="note">Only Rings admins see this tab.</p>');
 }
 
 function signInView() {

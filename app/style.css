@@ -161,3 +161,4 @@ input[type=email]:focus{border-color:var(--blue-ink);outline:none}
 .signin .note a,.foot a{color:var(--blue-ink)}
 .foot{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw) 40px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#11141b;color:#fff;padding:12px 18px;border-radius:12px;max-width:min(520px,92vw);z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:600}
+@media(max-width:600px){.gs{min-height:0!important;justify-content:flex-start}}
