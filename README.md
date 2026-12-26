@@ -1,4 +1,4 @@
-# Rings
+# Goated
 
 Free bracket picks for the NFL playoffs and men's and women's March Madness, with leagues and championship rings. Season-long fantasy for every major sport comes next.
 
@@ -6,7 +6,7 @@ Free bracket picks for the NFL playoffs and men's and women's March Madness, wit
 - `app/`: the bracket app (plain HTML, CSS and JavaScript, with no build step)
 - `legal/`: terms of service and privacy policy
 - `supabase/`: database setup (`schema.sql`, then `seed.sql`)
-- `docs/SETUP.md`: **start here** for step-by-step instructions to put Rings online
+- `docs/SETUP.md`: **start here** for step-by-step instructions to put Goated online
 
 ## How it runs
 

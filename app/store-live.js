@@ -85,7 +85,7 @@
   async function adminUpdate(tid, fields) {
     var r = await sb.from('tournaments').update(Object.assign({ updated_at: new Date().toISOString() }, fields)).eq('id', tid).select('id');
     if (r.error || !r.data || !r.data.length) {
-      fail('Couldn\u2019t save: ' + (r.error ? r.error.message : 'only the Rings admin can change tournaments.'));
+      fail('Couldn\u2019t save: ' + (r.error ? r.error.message : 'only the Goated admin can change tournaments.'));
       quietRefresh();
     }
   }

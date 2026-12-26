@@ -1,8 +1,8 @@
 # App store listing (for later)
 
-Rings already works on phones: players can open the site and choose **Add to Home Screen**, and it opens full screen with its own icon. Real App Store and Google Play apps can come later by wrapping the same code with a tool like Capacitor. Accounts cost $99 a year for Apple and $25 once for Google. When you get there, here's ready-to-use listing text.
+Goated already works on phones: players can open the site and choose **Add to Home Screen**, and it opens full screen with its own icon. Real App Store and Google Play apps can come later by wrapping the same code with a tool like Capacitor. Accounts cost $99 a year for Apple and $25 once for Google. When you get there, here's ready-to-use listing text.
 
-**App name:** Rings: Brackets & Fantasy
+**App name:** Goated: Brackets & Fantasy
 
 **Subtitle (Apple, 30 characters max):** Brackets for every sport
 
@@ -12,7 +12,7 @@ Rings already works on phones: players can open the site and choose **Add to Hom
 
 > Win the whole sports year, not just one season.
 >
-> Rings is free bracket picks for the NFL playoffs and men's and women's March Madness, all in one league with your friends.
+> Goated is free bracket picks for the NFL playoffs and men's and women's March Madness, all in one league with your friends.
 >
 > • Fill out brackets in a few taps. Winners move on automatically.
 > • Create a league and send the invite link to your group chat.
@@ -25,7 +25,7 @@ Rings already works on phones: players can open the site and choose **Add to Hom
 >
 > Season-long fantasy for every major sport is coming next.
 >
-> Rings is not affiliated with the NFL or the NCAA.
+> Goated is not affiliated with the NFL or the NCAA.
 
 **Keywords (Apple, 100 characters max):** bracket,march madness,nfl playoffs,pick em,fantasy,ncaa,tournament,league,friends,sports picks
 
