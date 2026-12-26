@@ -1,0 +1,394 @@
+{
+ "duration": 27.357,
+ "voice": "af_heart",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Okay, who's actually the GOAT of your group chat?",
+   "start": 0.26,
+   "end": 2.648,
+   "words": [
+    {
+     "w": "Okay,",
+     "t": 0.25
+    },
+    {
+     "w": "who's",
+     "t": 2.371
+    },
+    {
+     "w": "actually",
+     "t": 2.443
+    },
+    {
+     "w": "the",
+     "t": 2.548
+    },
+    {
+     "w": "GOAT",
+     "t": 2.597
+    },
+    {
+     "w": "of",
+     "t": 2.657
+    },
+    {
+     "w": "your",
+     "t": 2.693
+    },
+    {
+     "w": "group",
+     "t": 2.753
+    },
+    {
+     "w": "chat?",
+     "t": 2.824
+    }
+   ]
+  },
+  {
+   "id": "prove",
+   "text": "Because now you can prove it.",
+   "start": 3.123,
+   "end": 4.398,
+   "words": [
+    {
+     "w": "Because",
+     "t": 2.884
+    },
+    {
+     "w": "now",
+     "t": 3.302
+    },
+    {
+     "w": "you",
+     "t": 3.516
+    },
+    {
+     "w": "can",
+     "t": 3.73
+    },
+    {
+     "w": "prove",
+     "t": 3.944
+    },
+    {
+     "w": "it.",
+     "t": 4.26
+    }
+   ]
+  },
+  {
+   "id": "start",
+   "text": "It's called Goated. You start a league, drop one link in the chat, and everybody's in.",
+   "start": 4.733,
+   "end": 9.409,
+   "words": [
+    {
+     "w": "It's",
+     "t": 4.723
+    },
+    {
+     "w": "called",
+     "t": 4.953
+    },
+    {
+     "w": "Goated.",
+     "t": 5.272
+    },
+    {
+     "w": "You",
+     "t": 5.965
+    },
+    {
+     "w": "start",
+     "t": 6.115
+    },
+    {
+     "w": "a",
+     "t": 6.336
+    },
+    {
+     "w": "league,",
+     "t": 6.414
+    },
+    {
+     "w": "drop",
+     "t": 7.04
+    },
+    {
+     "w": "one",
+     "t": 7.272
+    },
+    {
+     "w": "link",
+     "t": 7.458
+    },
+    {
+     "w": "in",
+     "t": 7.689
+    },
+    {
+     "w": "the",
+     "t": 7.832
+    },
+    {
+     "w": "chat,",
+     "t": 8.018
+    },
+    {
+     "w": "and",
+     "t": 8.389
+    },
+    {
+     "w": "everybody's",
+     "t": 8.613
+    },
+    {
+     "w": "in.",
+     "t": 9.264
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "text": "Then you play all year. The NFL, college football, the NBA, MLB, and March Madness, men's and women's.",
+   "start": 9.713,
+   "end": 16.723,
+   "words": [
+    {
+     "w": "Then",
+     "t": 9.713
+    },
+    {
+     "w": "you",
+     "t": 10.079
+    },
+    {
+     "w": "play",
+     "t": 10.374
+    },
+    {
+     "w": "all",
+     "t": 10.74
+    },
+    {
+     "w": "year.",
+     "t": 11.036
+    },
+    {
+     "w": "The",
+     "t": 11.402
+    },
+    {
+     "w": "NFL,",
+     "t": 11.698
+    },
+    {
+     "w": "college",
+     "t": 11.993
+    },
+    {
+     "w": "football,",
+     "t": 12.57
+    },
+    {
+     "w": "the",
+     "t": 13.218
+    },
+    {
+     "w": "NBA,",
+     "t": 13.514
+    },
+    {
+     "w": "MLB,",
+     "t": 13.809
+    },
+    {
+     "w": "and",
+     "t": 14.105
+    },
+    {
+     "w": "March",
+     "t": 14.4
+    },
+    {
+     "w": "Madness,",
+     "t": 14.837
+    },
+    {
+     "w": "men's",
+     "t": 15.414
+    },
+    {
+     "w": "and",
+     "t": 15.85
+    },
+    {
+     "w": "women's.",
+     "t": 16.146
+    }
+   ]
+  },
+  {
+   "id": "modes",
+   "text": "Brackets for every playoff. Fantasy for every season.",
+   "start": 16.998,
+   "end": 20.191,
+   "words": [
+    {
+     "w": "Brackets",
+     "t": 16.988
+    },
+    {
+     "w": "for",
+     "t": 17.41
+    },
+    {
+     "w": "every",
+     "t": 17.603
+    },
+    {
+     "w": "playoff.",
+     "t": 17.888
+    },
+    {
+     "w": "Fantasy",
+     "t": 18.75
+    },
+    {
+     "w": "for",
+     "t": 19.261
+    },
+    {
+     "w": "every",
+     "t": 19.522
+    },
+    {
+     "w": "season.",
+     "t": 19.908
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "text": "Win a sport, you get its ring.",
+   "start": 20.525,
+   "end": 21.916,
+   "words": [
+    {
+     "w": "Win",
+     "t": 20.356
+    },
+    {
+     "w": "a",
+     "t": 20.6
+    },
+    {
+     "w": "sport,",
+     "t": 20.728
+    },
+    {
+     "w": "you",
+     "t": 21.19
+    },
+    {
+     "w": "get",
+     "t": 21.367
+    },
+    {
+     "w": "its",
+     "t": 21.544
+    },
+    {
+     "w": "ring.",
+     "t": 21.721
+    }
+   ]
+  },
+  {
+   "id": "champ",
+   "text": "Most rings at the end of the year? That's your GOAT.",
+   "start": 22.211,
+   "end": 24.6,
+   "words": [
+    {
+     "w": "Most",
+     "t": 22.201
+    },
+    {
+     "w": "rings",
+     "t": 22.415
+    },
+    {
+     "w": "at",
+     "t": 22.671
+    },
+    {
+     "w": "the",
+     "t": 22.802
+    },
+    {
+     "w": "end",
+     "t": 22.976
+    },
+    {
+     "w": "of",
+     "t": 23.149
+    },
+    {
+     "w": "the",
+     "t": 23.28
+    },
+    {
+     "w": "year?",
+     "t": 23.453
+    },
+    {
+     "w": "That's",
+     "t": 23.961
+    },
+    {
+     "w": "your",
+     "t": 24.233
+    },
+    {
+     "w": "GOAT.",
+     "t": 24.429
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "text": "Goated. It's free. Link in bio.",
+   "start": 25.015,
+   "end": 27.032,
+   "words": [
+    {
+     "w": "Goated.",
+     "t": 25.015
+    },
+    {
+     "w": "It's",
+     "t": 25.496
+    },
+    {
+     "w": "free.",
+     "t": 25.843
+    },
+    {
+     "w": "Link",
+     "t": 26.191
+    },
+    {
+     "w": "in",
+     "t": 26.538
+    },
+    {
+     "w": "bio.",
+     "t": 26.752
+    }
+   ]
+  }
+ ]
+}

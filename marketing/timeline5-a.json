@@ -1,0 +1,354 @@
+{
+ "duration": 23.278,
+ "voice": "af_heart",
+ "lines": [
+  {
+   "id": "hook1",
+   "text": "This app crowns a champion for every sport.",
+   "start": 0.3,
+   "end": 2.505,
+   "words": [
+    {
+     "w": "This",
+     "t": 0.315
+    },
+    {
+     "w": "app",
+     "t": 0.566
+    },
+    {
+     "w": "crowns",
+     "t": 0.769
+    },
+    {
+     "w": "a",
+     "t": 1.117
+    },
+    {
+     "w": "champion",
+     "t": 1.223
+    },
+    {
+     "w": "for",
+     "t": 1.667
+    },
+    {
+     "w": "every",
+     "t": 1.87
+    },
+    {
+     "w": "sport.",
+     "t": 2.169
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "text": "And one champion of everything.",
+   "start": 2.685,
+   "end": 4.223,
+   "words": [
+    {
+     "w": "And",
+     "t": 2.694
+    },
+    {
+     "w": "one",
+     "t": 2.879
+    },
+    {
+     "w": "champion",
+     "t": 3.064
+    },
+    {
+     "w": "of",
+     "t": 3.469
+    },
+    {
+     "w": "everything.",
+     "t": 3.61
+    }
+   ]
+  },
+  {
+   "id": "start",
+   "text": "Start a league on Rings, and send your friends one link.",
+   "start": 4.483,
+   "end": 7.211,
+   "words": [
+    {
+     "w": "Start",
+     "t": 4.497
+    },
+    {
+     "w": "a",
+     "t": 4.766
+    },
+    {
+     "w": "league",
+     "t": 4.862
+    },
+    {
+     "w": "on",
+     "t": 5.174
+    },
+    {
+     "w": "Rings,",
+     "t": 5.312
+    },
+    {
+     "w": "and",
+     "t": 5.849
+    },
+    {
+     "w": "send",
+     "t": 6.006
+    },
+    {
+     "w": "your",
+     "t": 6.2
+    },
+    {
+     "w": "friends",
+     "t": 6.393
+    },
+    {
+     "w": "one",
+     "t": 6.699
+    },
+    {
+     "w": "link.",
+     "t": 6.855
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "text": "The NFL, college football, the NBA, MLB, and March Madness, men's and women's.",
+   "start": 7.431,
+   "end": 12.942,
+   "words": [
+    {
+     "w": "The",
+     "t": 7.439
+    },
+    {
+     "w": "NFL,",
+     "t": 7.743
+    },
+    {
+     "w": "college",
+     "t": 8.047
+    },
+    {
+     "w": "football,",
+     "t": 8.641
+    },
+    {
+     "w": "the",
+     "t": 9.307
+    },
+    {
+     "w": "NBA,",
+     "t": 9.611
+    },
+    {
+     "w": "MLB,",
+     "t": 9.915
+    },
+    {
+     "w": "and",
+     "t": 10.219
+    },
+    {
+     "w": "March",
+     "t": 10.523
+    },
+    {
+     "w": "Madness,",
+     "t": 10.972
+    },
+    {
+     "w": "men's",
+     "t": 11.565
+    },
+    {
+     "w": "and",
+     "t": 12.014
+    },
+    {
+     "w": "women's.",
+     "t": 12.318
+    }
+   ]
+  },
+  {
+   "id": "modes",
+   "text": "Brackets for every playoff, and fantasy for every season.",
+   "start": 13.162,
+   "end": 16.308,
+   "words": [
+    {
+     "w": "Brackets",
+     "t": 13.175
+    },
+    {
+     "w": "for",
+     "t": 13.584
+    },
+    {
+     "w": "every",
+     "t": 13.771
+    },
+    {
+     "w": "playoff,",
+     "t": 14.047
+    },
+    {
+     "w": "and",
+     "t": 14.728
+    },
+    {
+     "w": "fantasy",
+     "t": 14.945
+    },
+    {
+     "w": "for",
+     "t": 15.369
+    },
+    {
+     "w": "every",
+     "t": 15.586
+    },
+    {
+     "w": "season.",
+     "t": 15.906
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "text": "Win a sport, you earn its ring.",
+   "start": 16.508,
+   "end": 17.946,
+   "words": [
+    {
+     "w": "Win",
+     "t": 16.515
+    },
+    {
+     "w": "a",
+     "t": 16.702
+    },
+    {
+     "w": "sport,",
+     "t": 16.8
+    },
+    {
+     "w": "you",
+     "t": 17.076
+    },
+    {
+     "w": "earn",
+     "t": 17.263
+    },
+    {
+     "w": "its",
+     "t": 17.494
+    },
+    {
+     "w": "ring.",
+     "t": 17.681
+    }
+   ]
+  },
+  {
+   "id": "champ",
+   "text": "Most rings at the end of the year is the champion of everything.",
+   "start": 18.106,
+   "end": 21.335,
+   "words": [
+    {
+     "w": "Most",
+     "t": 18.113
+    },
+    {
+     "w": "rings",
+     "t": 18.361
+    },
+    {
+     "w": "at",
+     "t": 18.658
+    },
+    {
+     "w": "the",
+     "t": 18.811
+    },
+    {
+     "w": "end",
+     "t": 19.012
+    },
+    {
+     "w": "of",
+     "t": 19.213
+    },
+    {
+     "w": "the",
+     "t": 19.366
+    },
+    {
+     "w": "year",
+     "t": 19.567
+    },
+    {
+     "w": "is",
+     "t": 19.815
+    },
+    {
+     "w": "the",
+     "t": 19.968
+    },
+    {
+     "w": "champion",
+     "t": 20.169
+    },
+    {
+     "w": "of",
+     "t": 20.609
+    },
+    {
+     "w": "everything.",
+     "t": 20.762
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "text": "It's free. Link in bio.",
+   "start": 21.735,
+   "end": 22.978,
+   "words": [
+    {
+     "w": "It's",
+     "t": 21.745
+    },
+    {
+     "w": "free.",
+     "t": 22.017
+    },
+    {
+     "w": "Link",
+     "t": 22.29
+    },
+    {
+     "w": "in",
+     "t": 22.562
+    },
+    {
+     "w": "bio.",
+     "t": 22.73
+    }
+   ]
+  }
+ ]
+}

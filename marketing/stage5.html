@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rings ad stage (app hooks)</title>
+<!-- App-focused ad with three opening hooks: ?hook=a (outcome), b (problem), c (offer); ?f=v or ?f=h.
+     Timing comes from timeline5-<hook>.json. Beats are logged to window.__sfx for sound effects. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:#1747c9}
+body{font-family:Barlow,sans-serif;color:#fff}
+#stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 80% 100%,#2a5ef0 0%,#1747c9 45%,#0f37a8 100%)}
+.v #stage{width:1080px;height:1920px}.h #stage{width:1920px;height:1080px}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.g1{width:900px;height:900px;left:-420px;top:-380px;border:70px solid rgba(245,184,0,.09)}
+.g2{width:1300px;height:1300px;right:-650px;bottom:-700px;background:radial-gradient(circle,rgba(255,255,255,.13),rgba(255,255,255,0) 62%)}
+
+/* native-style captions: heavy white text with a black outline */
+#cap{position:absolute;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 .26em;font:800 104px/1.02 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-align:center}
+.v #cap{left:60px;width:900px;top:150px;height:300px}
+.h #cap{left:70px;width:680px;top:0;bottom:0;justify-content:flex-start;text-align:left;font-size:100px}
+#cap span{display:inline-block;opacity:0;transform:scale(.7);transition:opacity .08s,transform .18s cubic-bezier(.2,1.7,.4,1);-webkit-text-stroke:14px #000;paint-order:stroke fill;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#cap span.on{opacity:1;transform:none}
+#cap span.now{color:#f5b800}
+
+/* the chat "screen" */
+#panel{position:absolute;z-index:5;width:900px;height:960px;background:#fff;color:#11141b;border-radius:48px;box-shadow:0 40px 90px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.9,.25,1),filter .3s}
+.v #panel{left:60px;top:470px}
+.h #panel{left:900px;top:60px}
+#panel.dim{filter:brightness(.28) blur(7px);transform:scale(.96)}
+.head{display:flex;align-items:center;gap:20px;padding:26px 32px;border-bottom:2px solid #e8ebf2;flex:none}
+.gico{width:86px;height:86px;border-radius:50%;background:#1747c9;display:grid;place-items:center}
+.gico span{width:60px}
+.head b{font:800 46px "Barlow Condensed",sans-serif;display:block}
+.head small{font-size:27px;color:#5a6172;font-weight:600}
+.head .live{margin-left:auto;background:#eef1f7;border-radius:999px;padding:8px 18px;font-size:24px;font-weight:800;color:#1747c9}
+#msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:20px 28px 28px;overflow:hidden}
+.m{max-width:80%;font-size:39px;font-weight:600;line-height:1.18;transform-origin:left bottom;animation:mi .28s cubic-bezier(.2,1.5,.4,1)}
+.m.me{align-self:flex-end;transform-origin:right bottom}
+@keyframes mi{from{opacity:0;transform:scale(.5) translateY(30px)}to{opacity:1;transform:none}}
+.m i{display:block;font-style:normal;font-size:25px;color:#5a6172;font-weight:800;margin:0 0 5px 20px}
+.m p{margin:0;padding:20px 28px;border-radius:34px;background:#eef1f7;position:relative}
+.m.me p{background:#1747c9;color:#fff}
+.m.jake p{background:#ffe9e7}
+.stamp{position:absolute;right:-24px;top:-22px;background:#d62828;color:#fff;font:800 34px "Barlow Condensed",sans-serif;padding:6px 18px;border-radius:12px;transform:rotate(12deg);box-shadow:0 6px 0 #8f1414;animation:st .3s cubic-bezier(.2,1.8,.4,1)}
+@keyframes st{from{opacity:0;transform:rotate(12deg) scale(2.4)}to{opacity:1;transform:rotate(12deg)}}
+.sys{align-self:center;font-size:27px;font-weight:800;color:#1747c9;background:#e9eefc;border-radius:999px;padding:9px 24px;animation:mi .25s cubic-bezier(.2,1.5,.4,1)}
+.invite p{background:#fff!important;border:4px solid #1747c9;color:#11141b!important;display:flex;align-items:center;gap:20px;padding:18px 24px!important}
+.invite .ri{width:96px;flex:none}
+.invite b{font:800 42px/1 "Barlow Condensed",sans-serif;display:block}
+.invite small{font-size:26px;color:#5a6172;font-weight:700}
+.typing{align-self:flex-start;background:#eef1f7;border-radius:34px;padding:22px 30px;display:flex;gap:10px}
+.typing span{width:16px;height:16px;border-radius:50%;background:#9aa1b2;animation:dt 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-8px);opacity:1}}
+
+/* overlays on top of the chat */
+.ov{position:absolute;z-index:20;width:900px;height:960px;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.v .ov{left:60px;top:470px}.h .ov{left:900px;top:60px}
+.ov.in{opacity:1}
+.pop{opacity:0;transform:scale(.4) translateY(40px);transition:opacity .15s,transform .32s cubic-bezier(.2,1.6,.4,1)}
+.pop.in{opacity:1;transform:none}
+.big3{display:grid;gap:22px;width:780px}
+.big3 div{background:#fff;color:#11141b;border-radius:34px;padding:26px 36px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 24px 50px rgba(0,0,0,.35);font:800 72px/1 "Barlow Condensed",sans-serif}
+.big3 div span{font-size:40px;color:#1747c9}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:840px}
+.sp{height:270px;border-radius:36px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 50px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.sp svg{width:100px;height:100px}
+.sp b{font:800 52px/1 "Barlow Condensed",sans-serif;color:#fff}
+.sp::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.13)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 30px;width:820px}
+.rs{text-align:center}
+.rs .rr{width:220px;margin:0 auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))}
+.rs b{display:block;font:800 38px "Barlow Condensed",sans-serif;margin-top:4px;text-shadow:0 3px 8px rgba(0,0,0,.3)}
+.board{width:840px;background:#fff;color:#11141b;border-radius:44px;padding:34px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.board h3{margin:0 0 4px;font:800 54px "Barlow Condensed",sans-serif}
+.board .sub{font-size:27px;color:#5a6172;font-weight:600;margin-bottom:18px}
+.row{height:104px;display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:14px;padding:0 22px;border-radius:24px;font-size:38px;font-weight:700;margin-top:8px;transition:transform .3s,background .3s}
+.row .rk{font:800 48px "Barlow Condensed",sans-serif;color:#9aa1b2}
+.row .ri{display:flex;gap:6px;align-items:center}.row .ri span{width:48px;flex:none;display:block}
+.row .ri em{font-style:normal;font:800 40px "Barlow Condensed",sans-serif;margin-left:8px}
+.row.me{background:#1747c9;color:#fff}.row.me .rk{color:#f5b800}
+.row.jake.hot{background:#d62828;color:#fff;transform:scale(1.05)}.row.jake.hot .rk{color:#fff}
+.crown{margin-top:26px;background:#f5b800;color:#1a1300;border-radius:999px;padding:18px 46px;font:800 58px "Barlow Condensed",sans-serif;text-transform:uppercase;box-shadow:0 12px 0 #b88900;white-space:nowrap}
+.zero{font:800 560px/.9 "Barlow Condensed",sans-serif;color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 14px 0 rgba(0,0,0,.35)}
+.zero small{display:block;font-size:110px;-webkit-text-stroke:12px #000;color:#f5b800}
+
+/* end card */
+#end{position:absolute;z-index:30;background:radial-gradient(120% 90% at 50% 110%,#2a5ef0,#1747c9 55%,#0f37a8);border-radius:48px;box-shadow:0 40px 90px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.v #end{left:60px;top:470px;width:900px;height:960px}
+.h #end{left:900px;top:60px;width:900px;height:960px}
+#end.in{opacity:1}
+#end .it{opacity:0;transform:scale(.6) translateY(40px);transition:opacity .2s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+#end .it.in{opacity:1;transform:none}
+.rings6{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-bottom:26px}
+.rings6 span{width:120px}.rings6 span:nth-child(3),.rings6 span:nth-child(4){width:150px}
+.brand{display:flex;align-items:center;gap:20px;font:800 170px/1 "Barlow Condensed",sans-serif;text-shadow:0 10px 30px rgba(0,0,0,.3)}
+.brand span{width:140px}
+.cta{display:inline-block;margin-top:34px;background:#f5b800;color:#1a1300;border-radius:999px;padding:26px 62px;font:800 66px "Barlow Condensed",sans-serif;text-transform:uppercase;box-shadow:0 14px 0 #b88900}
+.fine{margin-top:30px;font-size:30px;color:#dbe5ff;font-weight:700}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50;pointer-events:none}
+#flash.go{animation:fl .3s ease-out}
+@keyframes fl{0%{opacity:.6}100%{opacity:0}}
+#stage.shake{animation:sh .32s}
+@keyframes sh{20%{transform:translate(-14px,6px)}40%{transform:translate(12px,-8px)}60%{transform:translate(-8px,4px)}80%{transform:translate(6px,-2px)}}
+
+/* hooks */
+#panel.gone{opacity:0;transform:scale(.9)}
+.rs .rr.off{filter:grayscale(1) brightness(1.6) opacity(.35)}
+.rs .rr{transition:filter .2s}
+#panel{transition:transform .5s cubic-bezier(.2,.9,.25,1),filter .3s,opacity .3s}
+.crownbig{text-align:center}
+.crownbig .rg{width:420px;margin:0 auto;filter:drop-shadow(0 30px 34px rgba(0,0,0,.4))}
+.cal{width:860px;background:#fff;color:#11141b;border-radius:44px;padding:36px 34px;box-shadow:0 30px 70px rgba(0,0,0,.4);position:relative}
+.cal h3{margin:0 0 18px;font:800 52px "Barlow Condensed",sans-serif}
+.months{display:grid;grid-template-columns:130px repeat(12,1fr);font-size:24px;font-weight:800;color:#5a6172;margin-bottom:8px}
+.lane{display:grid;grid-template-columns:130px 1fr;align-items:center;height:84px;border-top:2px solid #eef1f7}
+.lane b{font:800 32px "Barlow Condensed",sans-serif}
+.track{position:relative;height:42px;background:#eef1f7;border-radius:12px}
+.seg{position:absolute;top:0;bottom:0;border-radius:10px;opacity:.12;transition:opacity .25s}
+.seg.lit{opacity:1}
+.dead{position:absolute;left:300px;top:170px;background:#d62828;color:#fff;font:800 64px "Barlow Condensed",sans-serif;padding:10px 30px;border-radius:16px;transform:rotate(-8deg);box-shadow:0 8px 0 #8f1414;opacity:0}
+.dead.in{animation:st2 .3s cubic-bezier(.2,1.8,.4,1) forwards}
+@keyframes st2{from{opacity:0;transform:rotate(-8deg) scale(2.4)}to{opacity:1;transform:rotate(-8deg)}}
+.dead.out{opacity:0!important;animation:none;transition:opacity .2s}
+.big3 div.hl{background:#f5b800;color:#1a1300}.big3 div.hl span{color:#1a1300}
+.modes{display:grid;gap:24px;width:840px}
+.mode{background:#fff;color:#11141b;border-radius:40px;padding:32px 36px;box-shadow:0 24px 50px rgba(0,0,0,.35);position:relative}
+.mode h3{margin:0;font:800 60px "Barlow Condensed",sans-serif}
+.mode .sub{font-size:28px;color:#5a6172;font-weight:600}
+.tagc{position:absolute;right:30px;top:34px;background:#fff3c4;color:#7a5600;border-radius:999px;padding:8px 22px;font-size:28px;font-weight:800}
+.brk{display:block;width:100%;height:230px;margin-top:14px}
+.brk path{fill:none;stroke:#1747c9;stroke-width:8;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.3s ease}
+.brk.in path{stroke-dashoffset:0}
+.brk text{font:800 30px Barlow,sans-serif;fill:#11141b}
+.rrow{display:grid;grid-template-columns:100px 1fr 120px;align-items:center;background:#f4f6fb;border-radius:18px;padding:14px 20px;font-size:31px;font-weight:700;margin-top:12px}
+.rrow .pos{background:#1747c9;color:#fff;border-radius:12px;text-align:center;padding:5px 0;font-size:25px}
+.rrow .pts{text-align:right;font:800 38px "Barlow Condensed",sans-serif;color:#1747c9}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div id="cap"></div>
+  <div id="panel" class="gone">
+    <div class="head"><div class="gico"><span data-ring="#d62828"></span></div><div><b>The Group Chat</b><small>Your league on Rings</small></div><span class="live" id="ppl">1 player</span></div>
+    <div id="msgs"></div>
+  </div>
+  <!-- hook a: outcome -->
+  <div class="ov" id="ov-hrings"><div class="rgrid" id="hrgrid"></div></div>
+  <div class="ov" id="ov-crown"><div class="crownbig pop" id="crownbig"><div class="rg" data-ring="#d62828"></div><div class="crown" style="margin-top:34px">Champion of everything</div></div></div>
+  <!-- hook b: problem -->
+  <div class="ov" id="ov-cal"><div class="cal"><h3 id="calTitle">Your fantasy league</h3><div class="months" id="months"></div><div id="lanes"></div><div class="dead" id="dead">SEASON OVER</div></div></div>
+  <!-- hook c: offer -->
+  <div class="ov" id="ov-offer"><div class="big3"><div class="pop hl" id="o1">1 app <span>free</span></div><div class="pop" id="o2">6 sports <span>every one</span></div><div class="pop" id="o3">1 league <span>all year</span></div></div></div>
+  <!-- shared body -->
+  <div class="ov" id="ov-sports"><div class="sgrid" id="sgrid"></div></div>
+  <div class="ov" id="ov-modes"><div class="modes">
+    <div class="mode pop" id="modeB"><h3>Brackets</h3><div class="sub">Every playoff and tournament</div>
+      <svg class="brk" id="brk" viewBox="0 0 840 230"><path d="M10 20H170V70H320M10 120H170V70M10 140H170V190H320M10 230H170V190M320 70V130H460M320 190V130"/><path d="M830 20H670V70H520M830 120H670V70M830 140H670V190H520M830 230H670V190M520 70V130H470M520 190V130"/><text x="350" y="118">CHAMP</text></svg></div>
+    <div class="mode pop" id="modeF"><h3>Fantasy</h3><div class="sub">Every season, every sport</div><span class="tagc">Coming 2027</span>
+      <div class="rrow"><span class="pos">QB</span><span>Your quarterback</span><span class="pts">24.6</span></div><div class="rrow"><span class="pos">PG</span><span>Your point guard</span><span class="pts">31.2</span></div></div>
+  </div></div>
+  <div class="ov" id="ov-rings"><div class="rgrid" id="rgrid"></div></div>
+  <div class="ov" id="ov-champ"><div class="board pop" id="board"><h3>The Group Chat</h3><div class="sub">Season standings · every sport</div><div id="rows"></div></div><div class="crown pop" id="crown">Champion of everything</div></div>
+  <section id="end">
+    <div class="rings6 it" id="rings6"></div>
+    <div class="brand it"><span data-ring="#d62828"></span>Rings</div>
+    <div class="it"><span class="cta">Free · link in bio</span></div>
+    <div class="fine it">No betting · brackets live now, more sports in 2027</div>
+  </section>
+  <div id="flash"></div>
+</div>
+
+<script>
+{
+const P = new URLSearchParams(location.search);
+const F = P.get('f') === 'h' ? 'h' : 'v';
+const HOOK = ['a', 'b', 'c'].includes(P.get('hook')) ? P.get('hook') : 'a';
+document.documentElement.className = F;
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+window.__sfx = [];
+
+let uid = 0;
+const ring = gem => { const i = uid++; return `<svg viewBox="0 0 120 120" style="width:100%;height:auto;display:block"><defs><linearGradient id="rgG${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#a87300"/></linearGradient><radialGradient id="rgM${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${gem}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><circle cx="60" cy="74" r="32" fill="none" stroke="url(#rgG${i})" stroke-width="13"/><path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#rgG${i})" stroke="#a87300" stroke-width="1.5"/><path d="M34 33 Q60 20 86 33" fill="none" stroke="#fff6cc" stroke-width="2" opacity=".8"/><circle cx="60" cy="39" r="13" fill="url(#rgM${i})" stroke="#fff2b0" stroke-width="2.5"/></svg>`; };
+document.querySelectorAll('[data-ring]').forEach(e => e.innerHTML = ring(e.dataset.ring));
+
+const SPORTS = [['NFL', '#2a5bd7', 'fb'], ['College football', '#e8730c', 'fb'], ['NBA', '#d62828', 'bb'], ['MLB', '#1d3557', 'base'], ["Men's March Madness", '#0d8a7a', 'bb'], ["Women's March Madness", '#c2185b', 'bb']];
+const ICON = {
+  fb: c => `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="44" ry="27" transform="rotate(-35 50 50)" fill="#fff"/><path d="M33 67L67 33M42 52l6 6M48 46l6 6M54 40l6 6" stroke="${c}" stroke-width="5" stroke-linecap="round"/></svg>`,
+  bb: c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff"/><path d="M8 50h84M50 8v84M20 20c16 16 16 44 0 60M80 20c-16 16-16 44 0 60" stroke="${c}" stroke-width="5" fill="none"/></svg>`,
+  base: c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff"/><path d="M26 18c12 18 12 46 0 64M74 18c-12 18-12 46 0 64" stroke="#d62828" stroke-width="5" fill="none" stroke-dasharray="6 6"/></svg>`
+};
+const short = n => n.replace(' March Madness', ' hoops');
+$('sgrid').innerHTML = SPORTS.map(([n, c, i], k) => `<div class="sp pop" id="sp${k}" style="background:${c}">${ICON[i](c)}<b>${n}</b></div>`).join('');
+$('rgrid').innerHTML = SPORTS.map(([n, c], k) => `<div class="rs pop" id="rs${k}"><div class="rr">${ring(c)}</div><b>${short(n)}</b></div>`).join('');
+$('hrgrid').innerHTML = SPORTS.map(([n, c], k) => `<div class="rs pop" id="hr${k}"><div class="rr" id="hrr${k}">${ring(c)}</div><b>${short(n)}</b></div>`).join('');
+$('rings6').innerHTML = SPORTS.map(([, c]) => `<span>${ring(c)}</span>`).join('');
+const LANES = [['NFL', '#2a5bd7', [[8.1, 12], [0, 1.3]]], ['CFB', '#e8730c', [[7.7, 12], [0, 0.7]]], ['NBA', '#d62828', [[9.7, 12], [0, 5.7]]], ['MLB', '#1d3557', [[2.8, 10.1]]], ["Men's", '#0d8a7a', [[10.1, 12], [0, 3.2]]], ["Women's", '#c2185b', [[10.1, 12], [0, 3.2]]]];
+$('months').innerHTML = '<span></span>' + 'JFMAMJJASOND'.split('').map(m => `<span>${m}</span>`).join('');
+$('lanes').innerHTML = LANES.map(([n, c, rs], li) => `<div class="lane"><b>${n}</b><div class="track">${rs.map(([a, b]) => `<span class="seg${li === 0 ? ' lit' : ''}" data-l="${li}" style="left:${a / 12 * 100}%;width:${(b - a) / 12 * 100}%;background:${c}"></span>`).join('')}</div></div>`).join('');
+
+let T0 = 0;
+const now = () => (performance.now() - T0) / 1000;
+const at = async t => { const d = t - now(); if (d > 0) await sleep(d * 1000); };
+const sfx = (type, gain = 1) => window.__sfx.push({ t: +now().toFixed(3), type, gain });
+const flash = () => { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+const shake = () => { const s = $('stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); };
+const msgs = $('msgs');
+const msg = (text, cls = '') => { msgs.insertAdjacentHTML('beforeend', `<div class="m ${cls}"><p>${text}</p></div>`); sfx(cls.indexOf('me') >= 0 ? 'send' : 'pop'); };
+const sys = text => { msgs.insertAdjacentHTML('beforeend', `<div class="sys">${text}</div>`); sfx('join'); };
+let ovNow = null;
+const overlay = (id, dim = true) => {
+  if (ovNow) $(ovNow).classList.remove('in');
+  ovNow = id;
+  if (id) { $(id).classList.add('in'); if (dim) $('panel').classList.add('dim'); sfx('whoosh', 0.8); }
+  else $('panel').classList.remove('dim');
+};
+
+function captions(lines) {
+  const groups = [];
+  for (const l of lines) {
+    let g = [];
+    l.words.forEach((w, i) => { g.push(w); if (g.length === 3 || /[.,?]$/.test(w.w) || i === l.words.length - 1) { groups.push(g); g = []; } });
+  }
+  (async () => {
+    for (const [gi, g] of groups.entries()) {
+      await at(g[0].t - 0.02);
+      $('cap').innerHTML = g.map(w => `<span${gi === 0 ? ' class="on"' : ''}>${w.w.replace(/[.,]$/, '')}</span>`).join('');
+      const spans = [...$('cap').children];
+      for (let i = 0; i < g.length; i++) { await at(g[i].t); spans.forEach(s => s.classList.remove('now')); spans[i].classList.add('on', 'now'); }
+    }
+  })();
+}
+
+// The hook's first frame, shown at the start and again at the very end so the video loops.
+function hookFrame() {
+  document.querySelectorAll('.ov').forEach(o => o.classList.remove('in')); ovNow = null;
+  $('panel').classList.add('gone'); $('panel').classList.remove('dim');
+  if (HOOK === 'a') { $('ov-hrings').classList.add('in'); ovNow = 'ov-hrings'; document.querySelectorAll('#hrgrid .rs').forEach(r => r.classList.add('in')); document.querySelectorAll('#hrgrid .rr').forEach((r, i) => r.classList.toggle('off', i > 0)); }
+  if (HOOK === 'b') { $('ov-cal').classList.add('in'); ovNow = 'ov-cal'; document.querySelectorAll('.seg').forEach(s => s.classList.toggle('lit', s.dataset.l === '0')); $('dead').classList.remove('in', 'out'); $('calTitle').textContent = 'Your fantasy league'; }
+  if (HOOK === 'c') { $('ov-offer').classList.add('in'); ovNow = 'ov-offer'; ['o1', 'o2', 'o3'].forEach((k, i) => $(k).classList.toggle('in', i === 0)); }
+}
+
+async function run() {
+  const TL = await (await fetch('timeline5-' + HOOK + '.json', { cache: 'no-store' })).json();
+  const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+  const W = (id, word, n = 0) => { const ws = L[id].words.filter(w => w.w.replace(/[^A-Za-z']/g, '').toLowerCase() === word.toLowerCase()); return (ws[n] || L[id].words[0]).t; };
+  await document.fonts.ready; hookFrame(); await sleep(500);
+  T0 = performance.now(); window.__start = T0;
+  $('cap').innerHTML = '';
+  captions(TL.lines);
+
+  if (HOOK === 'a') {
+    // "This app crowns a champion for every sport." Rings land one by one.
+    for (let i = 1; i < 6; i++) { await at(0.25 + i * 0.32); $('hrr' + i).classList.remove('off'); sfx('ding', 0.45 + i * 0.06); }
+    await at(L.hook2.start - 0.05); overlay('ov-crown', false); $('crownbig').classList.add('in'); flash(); sfx('hit', 0.8);
+  }
+  if (HOOK === 'b') {
+    // "Why does your fantasy league die in January?" Season-over stamp, then every lane lights up.
+    await at(W('hook1', 'january') - 0.05); $('dead').classList.add('in'); sfx('buzz', 0.9);
+    await at(L.hook2.start - 0.05); $('dead').classList.add('out'); $('calTitle').textContent = 'Your league on Rings'; flash(); sfx('hit', 0.8);
+    for (let li = 1; li < 6; li++) { await sleep(170); document.querySelectorAll(`.seg[data-l="${li}"]`).forEach(s => s.classList.add('lit')); sfx('pop2', 0.7); }
+  }
+  if (HOOK === 'c') {
+    // "One free app. Six sports. One league with your friends, all year."
+    await at(W('hook1', 'six') - 0.08); $('o2').classList.add('in'); sfx('pop2');
+    await at(L.hook2.start - 0.05); $('o3').classList.add('in'); sfx('pop2');
+    await at(W('hook2', 'year') - 0.05); $('o3').classList.add('hl'); flash(); sfx('hit', 0.6);
+  }
+
+  // "Start a league on Rings, and send your friends one link." Beat drop.
+  await at(L.start.start - 0.05); overlay(null); document.querySelectorAll('.ov').forEach(o => o.classList.remove('in'));
+  $('panel').classList.remove('gone'); flash(); shake(); sfx('hit', 1);
+  msgs.innerHTML = '<div class="sys" style="animation:none">You created the league</div>';
+  await at(W('start', 'rings') - 0.1);
+  msg(`<span class="ri">${ring('#d62828')}</span><span><b>Join my league on Rings</b><small>Free · every sport · all year</small></span>`, 'me invite');
+  const names = ['Marcus', 'Dani', 'Theo', 'Priya', 'Sam'];
+  for (let i = 0; i < names.length; i++) { await at(W('start', 'friends') + i * 0.24); sys(`${names[i]} joined`); $('ppl').textContent = (i + 2) + ' players'; }
+
+  // Every sport, one card per name
+  await at(L.sports.start - 0.1); overlay('ov-sports');
+  const keys = ['nfl', 'college', 'nba', 'mlb', "men's", "women's"];
+  for (let i = 0; i < 6; i++) { await at(W('sports', keys[i]) - 0.1); $('sp' + i).classList.add('in'); sfx('pop2'); }
+
+  // Brackets + fantasy
+  await at(L.modes.start - 0.08); overlay('ov-modes');
+  $('modeB').classList.add('in'); sfx('pop2'); await sleep(150); $('brk').classList.add('in');
+  await at(W('modes', 'fantasy') - 0.1); $('modeF').classList.add('in'); sfx('pop2');
+
+  // A ring for every sport
+  await at(L.ring.start - 0.08); overlay('ov-rings');
+  for (let i = 0; i < 6; i++) { await sleep(i ? 120 : 0); $('rs' + i).classList.add('in'); sfx('ding', 0.5 + i * 0.05); }
+
+  // Champion of everything
+  await at(L.champ.start - 0.05); overlay('ov-champ');
+  const R = [['You', 3, 'me'], ['Marcus', 1, ''], ['Dani', 1, ''], ['Theo', 1, ''], ['Priya', 0, '']];
+  $('rows').innerHTML = R.map(([n, r, c], i) => `<div class="row ${c}"><span class="rk">${i + 1}</span><span>${n}</span><span class="ri">${Array.from({ length: r }, () => '<span>' + ring('#f5b800') + '</span>').join('')}<em>${r}</em></span></div>`).join('');
+  $('board').classList.add('in'); sfx('pop2');
+  await at(W('champ', 'champion') - 0.1); $('crown').classList.add('in'); flash(); sfx('ding', 1); sfx('hit', 0.6);
+
+  // "It's free. Link in bio."
+  await at(L.end.start - 0.05); overlay(null); $('panel').classList.add('dim'); $('end').classList.add('in'); sfx('whoosh', 1); sfx('hit', 0.7);
+  for (const el of document.querySelectorAll('#end .it')) { el.classList.add('in'); await sleep(130); }
+
+  // Back to the hook's first frame for a clean loop
+  const LEN = Number(P.get('len') || (TL.duration + 0.9));
+  await at(LEN - 0.55); $('end').classList.remove('in'); $('cap').innerHTML = ''; hookFrame(); sfx('whoosh', 0.6);
+  await at(LEN);
+  window.__end = performance.now(); window.__done = true;
+}
+run().catch(e => { window.__error = e.message + ' ' + e.stack; window.__done = true; });
+}
+</script>
+</body>
+</html>
