@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grizzly Sports leagues</title>
 <meta name="claude:search" content="Landing page for Grizzly Sports, a free sports league app where friends compete all year, starting with NFL playoff and men's and women's March Madness brackets, winning a ring per sport to finish on top of the group chat. Shows real app screenshots in phone and laptop frames, the brackets open for picks, scoring, a year-round sports calendar, what's coming next and an FAQ. Black and neon blue sports product site, like a bracket challenge or fantasy league homepage.">
-<meta name="description" content="Grizzly Sports: one league with your friends across every sport. Free NFL playoff and March Madness brackets now, more sports in 2027. Win a ring for every sport. No betting.">
+<meta name="description" content="Grizzly Sports: one league with your friends across every sport. Free NFL playoff and March Madness brackets now, more sports in 2027. Win a ring for every sport.">
 <meta name="theme-color" content="#05070c">
 <meta property="og:title" content="Grizzly Sports: claw your way to the top of your group chat">
-<meta property="og:description" content="One league with your friends across every sport. Win a ring for every sport. Free, no betting.">
+<meta property="og:description" content="One league with your friends across every sport. Win a ring for every sport. Free to play.">
 <meta property="og:image" content="assets/desktop-nfl.jpg">
 <link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="app/icons/icon-180.png">
@@ -108,7 +108,6 @@ nav.top .btn{min-height:42px;padding:0 18px;font-size:16px}
 .rings3{display:flex;align-items:flex-end;justify-content:center;gap:4%;width:100%;padding-bottom:36px;margin:auto}
 .rings3 .ring{width:26%}.rings3 .ring:nth-child(2){width:34%}
 
-
 /* scoring */
 .score{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
 @media(max-width:900px){.score{grid-template-columns:minmax(0,1fr)}}
@@ -199,9 +198,9 @@ footer .fine{max-width:1200px;margin:34px auto 0;padding-top:20px;border-top:1px
   <div class="wrap">
     <a class="logo" href="#top"><img src="app/icons/logo.svg" alt="">Grizzly Sports</a>
     <div class="links">
-      <a href="#brackets">Brackets</a>
       <a href="#how">How it works</a>
-      <a href="#scoring">Scoring</a>
+      <a href="#calendar">Every sport</a>
+      <a href="#brackets">Brackets</a>
       <a href="#faq">FAQ</a>
     </div>
     <a class="btn gold" href="app/">Play free</a>
@@ -211,21 +210,91 @@ footer .fine{max-width:1200px;margin:34px auto 0;padding-top:20px;border-top:1px
 <header class="hero band" id="top">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="badge"><i></i>Now open: NFL playoffs and 2027 March Madness</span>
+      <span class="badge"><i></i>One league with your friends. Every sport. All year.</span>
       <h1>Claw your way to the top of your group chat.</h1>
-      <p class="lead">Start one league with your friends and play all year: NFL playoff and March Madness brackets now, every major sport next. Win a sport, earn its ring. Most rings at the end of the year runs the group chat.</p>
+      <p class="lead">Start a league, send your friends one link, and compete all year across the NFL, college football, the NBA, MLB, and men's and women's college hoops. Win a sport, earn its ring. Most rings at the end of the year runs the group chat.</p>
       <div class="cta">
-        <a class="btn gold" href="app/">Start your bracket</a>
+        <a class="btn gold" href="app/">Start your league</a>
         <a class="btn ghost" href="#how">How it works</a>
       </div>
-      <div class="trust"><span>Free</span><span>No download</span><span>No betting</span><span>Men's and women's March Madness</span></div>
+      <div class="trust"><span>Free to play</span><span>6 sports</span><span>1 league all year</span><span>Men's and women's hoops</span></div>
     </div>
     <div class="devices" aria-hidden="true">
       <div class="laptop"><div class="screen"><img src="assets/desktop-nfl.jpg" alt="" width="2560" height="1600"></div></div>
-      <div class="phone"><img src="assets/phone-bracket.jpg" alt="" width="780" height="1688"></div>
+      <div class="phone"><img src="assets/phone-league.jpg" alt="" width="780" height="1688"></div>
     </div>
   </div>
 </header>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>Start a league with your friends</h2>
+    <p class="sub">One league, one link, every sport. Set it up once and compete with the same crew all year.</p>
+    <div class="steps">
+      <article class="step">
+        <div class="art">
+          <div class="invite" aria-label="Example league invite">
+            <h4>Dorm 4 Bracket Kings</h4>
+            <div class="codebox"><span class="code">GRPCHT</span><span class="copy">Copy invite</span></div>
+            <div class="who"><i style="background:#1747c9">M</i><i style="background:#c2185b">D</i><i style="background:#0d8a7a">T</i><i style="background:#e8730c">P</i><i style="background:#11141b">+8</i></div>
+            <small>Example league</small>
+          </div>
+        </div>
+        <div class="txt"><p class="k">Start</p><h3>Create your league in seconds</h3><p>Name it, copy the invite and drop it in the group chat. One league covers every tournament, so you only set it up once.</p></div>
+      </article>
+      <article class="step">
+        <div class="art"><div class="mini-phone"><img src="assets/phone-home.jpg" alt="The Grizzly Sports app showing your brackets and picks progress" width="780" height="1688" loading="lazy"></div></div>
+        <div class="txt"><p class="k">Play</p><h3>Play every sport, all year</h3><p>Brackets for every playoff now, with fantasy for every season on the way. Tap a team and it moves on, or fill with favorites and make your upset calls.</p></div>
+      </article>
+      <article class="step">
+        <div class="art"><div class="rings3"><span class="ring" data-gem="#2a5bd7"></span><span class="ring" data-gem="#0d8a7a"></span><span class="ring" data-gem="#c2185b"></span></div></div>
+        <div class="txt"><p class="k">Win</p><h3>Collect the rings</h3><p>Top your league when a tournament ends and you earn its ring. NFL, men's and women's March Madness: three rings up for grabs this season.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calendar">
+  <div class="wrap">
+    <h2>Your league plays all year</h2>
+    <p class="sub">One league covers every major sport, so there's always something to play for. The NFL playoffs and March Madness are live now, and the NBA and MLB postseasons and the College Football Playoff join next.</p>
+    <div class="cal-grid">
+      <div class="months"><span></span><div class="m" id="months"></div></div>
+      <div id="tracks"></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Brackets live on Grizzly Sports</span><span><i style="background:#2f5f94"></i>Coming to Grizzly Sports</span><span><i style="background:#22304a"></i>Regular season</span><span><i style="background:var(--ink);width:3px"></i>Today</span></div>
+    </div>
+    <p class="sub" style="font-size:14px">Season dates are approximate and shift a little each year.</p>
+  </div>
+</section>
+
+<section class="band how" id="next">
+  <div class="wrap">
+    <h2>What's coming next</h2>
+    <p class="sub">Brackets are just the start. Here's what we're building toward a full year of competition in one league.</p>
+    <div class="next">
+      <article><span class="when">Spring 2027</span><h3>NBA playoff bracket</h3><p>Play-in through the Finals, scored the same way, in the same league.</p></article>
+      <article><span class="when">Fall 2027</span><h3>NFL season-long fantasy</h3><p>Draft, trade and set lineups, with points that count toward your league's season total.</p></article>
+      <article><span class="when">2027–28</span><h3>The Omni-League</h3><p>Fantasy and brackets in every major sport add up to one champion of everything.</p></article>
+      <article><span class="when">2027–28</span><h3>Sports IQ rating</h3><p>A skill rating built from every pick you make, so you can prove you actually know ball.</p></article>
+    </div>
+    <p class="sub" style="font-size:14px">Plans can change. Brackets for the NFL playoffs and March Madness are live today.</p>
+  </div>
+</section>
+
+<section class="band screens">
+  <div class="wrap">
+    <h2>Built for your phone</h2>
+    <p class="sub">Grizzly Sports is coming to iPhone and Android. Until then, play right in your browser on any phone or laptop, and your league comes with you when the app lands.</p>
+    <div class="showcase">
+      <div class="lap2"><div class="screen"><img src="assets/desktop-nfl.jpg" alt="NFL playoff bracket in Grizzly Sports on a laptop, AFC side with picks made" width="2560" height="1600" loading="lazy"></div><div class="base"></div></div>
+      <div class="list">
+        <div><h3>Real brackets, real seeds</h3><p>The current NFL playoff picture with team records, and the newest projected March Madness fields, updated until each field is set.</p></div>
+        <div><h3>Both March Madness brackets</h3><p>The women's tournament gets the full treatment: its own bracket, league standings and ring.</p></div>
+        <div><h3>See where you stand</h3><p>Live points, max possible and your champion pick at a glance, with a league table that adds up every tournament.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="brackets">
   <div class="wrap">
@@ -275,34 +344,6 @@ footer .fine{max-width:1200px;margin:34px auto 0;padding-top:20px;border-top:1px
   </div>
 </section>
 
-<section class="band how" id="how">
-  <div class="wrap">
-    <h2>Three steps to bragging rights</h2>
-    <p class="sub">It takes about five minutes to fill out a bracket and one link to get your friends in.</p>
-    <div class="steps">
-      <article class="step">
-        <div class="art"><div class="mini-phone"><img src="assets/phone-home.jpg" alt="The Grizzly Sports app showing your brackets and picks progress" width="780" height="1688" loading="lazy"></div></div>
-        <div class="txt"><p class="k">Pick</p><h3>Fill out your brackets</h3><p>Tap a team and it moves on. Change an early pick and Grizzly Sports clears anything that depended on it. In a hurry? Fill with favorites, then make your upset calls.</p></div>
-      </article>
-      <article class="step">
-        <div class="art">
-          <div class="invite" aria-label="Example league invite">
-            <h4>Dorm 4 Bracket Kings</h4>
-            <div class="codebox"><span class="code">GRPCHT</span><span class="copy">Copy invite</span></div>
-            <div class="who"><i style="background:#1747c9">M</i><i style="background:#c2185b">D</i><i style="background:#0d8a7a">T</i><i style="background:#e8730c">P</i><i style="background:#11141b">+8</i></div>
-            <small>Example league</small>
-          </div>
-        </div>
-        <div class="txt"><p class="k">Invite</p><h3>Start a league in seconds</h3><p>Name it, copy the invite and drop it in the group chat. One league covers every tournament, so you only set it up once.</p></div>
-      </article>
-      <article class="step">
-        <div class="art"><div class="rings3"><span class="ring" data-gem="#2a5bd7"></span><span class="ring" data-gem="#0d8a7a"></span><span class="ring" data-gem="#c2185b"></span></div></div>
-        <div class="txt"><p class="k">Win</p><h3>Collect the rings</h3><p>Top your league when a tournament ends and you earn its ring. NFL, men's and women's March Madness: three rings up for grabs this season.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="scoring">
   <div class="wrap score">
     <div>
@@ -324,54 +365,11 @@ footer .fine{max-width:1200px;margin:34px auto 0;padding-top:20px;border-top:1px
   </div>
 </section>
 
-<section class="band screens">
-  <div class="wrap">
-    <h2>Made for your phone. Great on a big screen.</h2>
-    <p class="sub">Grizzly Sports runs in any browser, with nothing to download. On a laptop you see the bracket the classic way, round by round. On your phone, add it to your home screen and it opens like an app.</p>
-    <div class="showcase">
-      <div class="lap2"><div class="screen"><img src="assets/desktop-nfl.jpg" alt="NFL playoff bracket in Grizzly Sports on a laptop, AFC side with picks made" width="2560" height="1600" loading="lazy"></div><div class="base"></div></div>
-      <div class="list">
-        <div><h3>Real brackets, real seeds</h3><p>The current NFL playoff picture with team records, and the newest projected March Madness fields, updated until each field is set.</p></div>
-        <div><h3>Both March Madness brackets</h3><p>The women's tournament gets the full treatment: its own bracket, league standings and ring.</p></div>
-        <div><h3>See where you stand</h3><p>Live points, max possible and your champion pick at a glance, with a league table that adds up every tournament.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="calendar">
-  <div class="wrap">
-    <h2>There's always a bracket coming</h2>
-    <p class="sub">The NFL playoffs and March Madness are live now. NBA and MLB postseason brackets and the College Football Playoff join next, so your league has something to play for almost all year.</p>
-    <div class="cal-grid">
-      <div class="months"><span></span><div class="m" id="months"></div></div>
-      <div id="tracks"></div>
-      <div class="legend"><span><i style="background:var(--blue)"></i>Brackets live on Grizzly Sports</span><span><i style="background:#2f5f94"></i>Coming to Grizzly Sports</span><span><i style="background:#22304a"></i>Regular season</span><span><i style="background:var(--ink);width:3px"></i>Today</span></div>
-    </div>
-    <p class="sub" style="font-size:14px">Season dates are approximate and shift a little each year.</p>
-  </div>
-</section>
-
-<section class="band how" id="next">
-  <div class="wrap">
-    <h2>What's coming next</h2>
-    <p class="sub">Brackets are just the start. Here's what we're building toward a full year of competition in one league.</p>
-    <div class="next">
-      <article><span class="when">Spring 2027</span><h3>NBA playoff bracket</h3><p>Play-in through the Finals, scored the same way, in the same league.</p></article>
-      <article><span class="when">Fall 2027</span><h3>NFL season-long fantasy</h3><p>Draft, trade and set lineups, with points that count toward your league's season total.</p></article>
-      <article><span class="when">2027–28</span><h3>The Omni-League</h3><p>Fantasy and brackets in every major sport add up to one champion of everything.</p></article>
-      <article><span class="when">2027–28</span><h3>Sports IQ rating</h3><p>A skill rating built from every pick you make, so you can prove you actually know ball.</p></article>
-    </div>
-    <p class="sub" style="font-size:14px">Plans can change. Brackets for the NFL playoffs and March Madness are live today.</p>
-  </div>
-</section>
-
 <section class="band" id="faq">
   <div class="wrap faq">
     <h2>Questions</h2>
     <div>
-      <details open><summary>Is Grizzly Sports really free?</summary><p>Yes. Every bracket and league is free, with no invite, no waitlist and nothing to download.</p></details>
-      <details><summary>Is there betting or real money?</summary><p>No. There are no entry fees, no wagering and no cash prizes. You play for rings and bragging rights.</p></details>
+      <details open><summary>Is Grizzly Sports really free?</summary><p>Yes. Every league and bracket is free, with no invite and no waitlist.</p></details>
       <details><summary>The March Madness field isn't set yet. What am I picking?</summary><p>The latest projected fields from ESPN's Joe Lunardi (men's) and Her Hoop Stats (women's). Brackets update until Selection Sunday, March 14, 2027, and picks lock before the first game, so you can practice now and finalize once the real field is out.</p></details>
       <details><summary>What about the play-in games?</summary><p>Both tournaments expand to 76 teams in 2027, so more seed lines start with a play-in game. Those slots show both teams, like "Virginia Tech/Michigan", until the winner is known.</p></details>
       <details><summary>How do picks lock?</summary><p>Picks for each tournament lock right before its first game. After that, nobody can change a pick, and everyone in your league can see each other's brackets.</p></details>
@@ -385,8 +383,8 @@ footer .fine{max-width:1200px;margin:34px auto 0;padding-top:20px;border-top:1px
   <div class="wrap">
     <img class="mark" src="app/icons/logo.svg" alt="Grizzly Sports logo">
     <h2>Claim the top spot</h2>
-    <p>The NFL playoffs are weeks away. Start your league and lock in your Super Bowl pick before your friends do.</p>
-    <div class="cta"><a class="btn gold" href="app/">Start your bracket</a></div>
+    <p>The NFL playoffs are weeks away. Start your league, send the link and get your friends in before the first game.</p>
+    <div class="cta"><a class="btn gold" href="app/">Start your league</a></div>
   </div>
 </section>
 
@@ -397,7 +395,7 @@ footer .fine{max-width:1200px;margin:34px auto 0;padding-top:20px;border-top:1px
     <div><h4>Learn</h4><ul><li><a href="#how">How it works</a></li><li><a href="#scoring">Scoring</a></li><li><a href="#next">What's next</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="legal/terms.html">Terms</a></li><li><a href="legal/privacy.html">Privacy</a></li><li><a href="https://github.com/campusfitteam-sudo/rings/issues">Contact us</a></li></ul></div>
   </div>
-  <p class="fine">Grizzly Sports is a free-to-play sports picks game. It isn't affiliated with or endorsed by the NFL, the NCAA or any team. No wagering or real-money prizes.</p>
+  <p class="fine">Grizzly Sports is a free-to-play sports picks game. It isn't affiliated with or endorsed by the NFL, the NCAA or any team.</p>
 </footer>
 
 <script>
