@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rings ad stage (voiceover cut)</title>
+<!-- Records the voiceover ad: ?f=v (1080x1920) or ?f=h (1920x1080).
+     Scenes and word-by-word captions follow timeline.json, made with the voiceover. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:#1747c9;overscroll-behavior:none}
+body{font-family:Barlow,sans-serif;color:#fff}
+#stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 80% 100%,#2a5ef0 0%,#1747c9 45%,#0f37a8 100%)}
+.v #stage{width:1080px;height:1920px}
+.h #stage{width:1920px;height:1080px}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.g1{width:900px;height:900px;left:-420px;top:-380px;border:70px solid rgba(245,184,0,.09)}
+.g2{width:1300px;height:1300px;right:-650px;bottom:-700px;background:radial-gradient(circle,rgba(255,255,255,.13),rgba(255,255,255,0) 62%)}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;margin:0;line-height:.95}
+
+/* kinetic captions */
+#cap{position:absolute;z-index:7;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 .28em;font:800 118px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-align:center}
+.v #cap{left:50px;right:50px;top:120px;height:420px}
+.h #cap{left:70px;width:640px;top:0;bottom:0;justify-content:flex-start;text-align:left;font-size:104px}
+#cap span{display:inline-block;opacity:0;transform:translateY(30px) scale(.85);transition:opacity .12s,transform .22s cubic-bezier(.2,1.6,.4,1),color .1s;text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 30px rgba(0,0,0,.25)}
+#cap span.on{opacity:1;transform:none}
+#cap span.now{color:#f5b800}
+
+/* device */
+#device{position:absolute;z-index:2;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.phone{background:#0b0d12;border-radius:96px;padding:22px;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 4px #30343d;position:relative}
+.phone::after{content:"";position:absolute;top:38px;left:50%;transform:translateX(-50%);width:200px;height:40px;border-radius:24px;background:#0b0d12;z-index:2}
+.phone .scr{width:741px;height:1520px;border-radius:76px;overflow:hidden;position:relative;background:#f4f6fb}
+.phone iframe{width:390px;height:800px;border:0;transform:scale(1.9);transform-origin:0 0;position:absolute;left:0;top:0}
+.v #device{left:139px;top:600px;transform-origin:50% 30%}
+.laptop .scr{width:1100px;height:688px;background:#f4f6fb;overflow:hidden;position:relative;border-radius:6px}
+.laptop .lid{background:#0b0d12;border-radius:28px 28px 0 0;padding:22px 22px 14px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.laptop .base{height:26px;background:linear-gradient(#d4d8e2,#8d94a4);border-radius:0 0 26px 26px;margin:0 -50px}
+.laptop iframe{width:1280px;height:800px;border:0;transform:scale(.859375);transform-origin:0 0;position:absolute;left:0;top:0}
+.h #device{right:80px;top:170px;transform-origin:50% 40%}
+
+/* tap marker */
+#tap{position:absolute;z-index:6;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(245,184,0,.45);border:6px solid #f5b800;opacity:0;pointer-events:none;transition:left .26s cubic-bezier(.3,.7,.3,1),top .26s cubic-bezier(.3,.7,.3,1)}
+#tap.hit{animation:hit .4s ease-out}
+@keyframes hit{0%{opacity:1;transform:scale(1.15)}60%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.4)}}
+.h #tap{width:70px;height:70px;margin:-35px 0 0 -35px;border-width:5px}
+
+/* big ring pop */
+#pop{position:absolute;z-index:8;left:50%;width:360px;margin-left:-180px;opacity:0;transform:scale(.2) rotate(-30deg);transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .2s;pointer-events:none}
+.v #pop{top:1020px}.h #pop{top:330px;left:auto;right:470px;margin:0}
+#pop.in{opacity:1;transform:none}
+#pop svg{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.35))}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9;pointer-events:none}
+#flash.go{animation:fl .35s ease-out}
+@keyframes fl{0%{opacity:.55}100%{opacity:0}}
+
+/* end card */
+#end{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 80% at 50% 110%,#2a5ef0,#1747c9 55%,#0f37a8);opacity:0;transition:opacity .25s;pointer-events:none}
+#end.in{opacity:1}
+#end .item{opacity:0;transform:translateY(50px) scale(.9);transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+#end .item.in{opacity:1;transform:none}
+.rings3{display:flex;align-items:flex-end;justify-content:center;gap:30px;margin-bottom:46px}
+.rings3 span{width:200px}.rings3 span:nth-child(2){width:290px}
+.rings3 svg{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.3))}
+.brand{display:flex;align-items:center;gap:22px;justify-content:center;font:800 150px "Barlow Condensed",sans-serif}
+.brand span{width:140px}
+.brand span svg{width:100%;display:block}
+.tag{font-size:50px;color:#dbe5ff;margin-top:20px;font-weight:600}
+.chips{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.chips b{background:rgba(0,0,0,.24);border-radius:999px;padding:12px 30px;font-size:38px;font-weight:700}
+.cta{display:inline-block;margin-top:54px;background:#f5b800;color:#1a1300;border-radius:999px;padding:28px 70px;font:800 60px "Barlow Condensed",sans-serif;text-transform:uppercase;box-shadow:0 14px 0 #b88900}
+.h .rings3 span{width:150px}.h .rings3 span:nth-child(2){width:215px}.h .brand{font-size:120px}.h .brand span{width:112px}
+.h .tag{font-size:42px}.h .chips b{font-size:32px}.h .cta{font-size:52px;margin-top:40px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div id="cap" aria-live="polite"></div>
+  <div id="device"></div>
+  <div id="tap"></div>
+  <div id="pop"></div>
+  <div id="flash"></div>
+  <section id="end">
+    <div class="rings3 item"><span data-gem="#2a5bd7"></span><span data-gem="#0d8a7a"></span><span data-gem="#c2185b"></span></div>
+    <div class="brand item"><span id="logoRing"></span>Rings</div>
+    <p class="tag item">Free brackets for every big tournament</p>
+    <div class="chips item"><b>NFL playoffs</b><b>March Madness</b><b>No betting</b></div>
+    <div class="item"><span class="cta" id="ctaText">Link in bio</span></div>
+  </section>
+</div>
+
+<script>
+{
+const P = new URLSearchParams(location.search);
+const F = P.get('f') === 'h' ? 'h' : 'v';
+document.documentElement.className = F;
+if (P.get('cta')) document.getElementById('ctaText').textContent = P.get('cta');
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let uid = 0;
+const ring = gem => { const i = uid++; return `<svg viewBox="0 0 120 120"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#a87300"/></linearGradient><radialGradient id="m${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${gem}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><circle cx="60" cy="74" r="32" fill="none" stroke="url(#g${i})" stroke-width="13"/><path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#g${i})" stroke="#a87300" stroke-width="1.5"/><path d="M34 33 Q60 20 86 33" fill="none" stroke="#fff6cc" stroke-width="2" opacity=".8"/><circle cx="60" cy="39" r="13" fill="url(#m${i})" stroke="#fff2b0" stroke-width="2.5"/></svg>`; };
+$('pop').innerHTML = ring('#d62828');
+$('logoRing').innerHTML = ring('#d62828');
+document.querySelectorAll('.rings3 span').forEach(s => s.innerHTML = ring(s.dataset.gem));
+
+$('device').innerHTML = F === 'v'
+  ? '<div class="phone"><div class="scr"><iframe id="app" src="../app/"></iframe></div></div>'
+  : '<div class="laptop"><div class="lid"><div class="scr"><iframe id="app" src="../app/"></iframe></div></div><div class="base"></div></div>';
+const frame = $('app');
+const SCALE = F === 'v' ? 1.9 : 0.859375;
+const W = () => frame.contentWindow, D = () => frame.contentDocument;
+
+// Keep the stage itself from ever scrolling.
+const pin = () => { if (scrollX || scrollY) scrollTo(0, 0); for (const e of [document.documentElement, document.body, $('stage'), $('device')]) if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } };
+addEventListener('scroll', pin, true); setInterval(pin, 30);
+
+// Clock: seconds since the voiceover started.
+let T0 = 0;
+const now = () => (performance.now() - T0) / 1000;
+const at = async t => { const d = t - now(); if (d > 0) await sleep(d * 1000); };
+
+// Word-by-word captions in groups of up to 3 words, breaking at punctuation.
+function captions(lines) {
+  const groups = [];
+  for (const l of lines) {
+    let g = [];
+    l.words.forEach((w, i) => {
+      g.push(w);
+      if (g.length === 3 || /[.,?]$/.test(w.w) || i === l.words.length - 1) { groups.push(g); g = []; }
+    });
+  }
+  (async () => {
+    for (let gi = 0; gi < groups.length; gi++) {
+      const g = groups[gi];
+      await at(g[0].t - 0.02);
+      $('cap').innerHTML = g.map(w => `<span>${w.w.replace(/[.,]$/, '')}</span>`).join('');
+      const spans = [...$('cap').children];
+      for (let i = 0; i < g.length; i++) {
+        await at(g[i].t);
+        spans.forEach(s => s.classList.remove('now'));
+        spans[i].classList.add('on', 'now');
+      }
+      const next = groups[gi + 1];
+      if (next && next[0].t - now() > 0.9) { await at(Math.min(next[0].t - 0.15, now() + 0.6)); }
+    }
+  })();
+}
+
+const tap = async (el, click = true) => {
+  if (typeof el === 'string') el = D().querySelector(el);
+  if (!el) return;
+  const r0 = el.getBoundingClientRect(), vh = W().innerHeight;
+  if (r0.top < 90 || r0.bottom > vh - 20) { W().scrollTo({ top: W().scrollY + r0.top - vh / 2, behavior: 'smooth' }); await sleep(380); }
+  const r = el.getBoundingClientRect(), f = frame.getBoundingClientRect(), s = $('stage').getBoundingClientRect();
+  const z = zoomNow;
+  const t = $('tap');
+  t.style.left = (f.left - s.left + (r.left + r.width / 2) * SCALE * z) + 'px';
+  t.style.top = (f.top - s.top + (r.top + r.height / 2) * SCALE * z) + 'px';
+  await sleep(270);
+  t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit');
+  await sleep(90);
+  if (click) el.click();
+  await sleep(160);
+};
+const scrollApp = async (y, ms = 550) => { W().scrollTo({ top: y, behavior: 'smooth' }); await sleep(ms); };
+let zoomNow = 1;
+const zoom = (s, origin) => { zoomNow = s; const d = $('device'); if (origin) d.style.transformOrigin = origin; d.style.transform = s === 1 ? '' : `scale(${s})`; };
+const punch = async () => { const d = $('device'); const base = d.style.transform; d.style.transition = 'transform .12s ease-out'; d.style.transform = (base || '') + ' scale(1.05)'; await sleep(130); d.style.transition = ''; d.style.transform = base; };
+const flash = () => { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+const col = n => D().querySelectorAll('.col')[n];
+
+async function run() {
+  const TL = await (await fetch('timeline.json', { cache: 'no-store' })).json();
+  const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+  const wordAt = (id, word) => (L[id].words.find(w => w.w.replace(/\W/g, '').toLowerCase() === word.toLowerCase()) || L[id].words[0]).t;
+  await new Promise(r => frame.contentDocument?.readyState === 'complete' ? r() : frame.addEventListener('load', r));
+  await document.fonts.ready;
+  await sleep(700);
+
+  // Setup before the clock starts: a finished NFL bracket on screen (product first).
+  const S = W().Store, B = W().Bracket;
+  D().querySelector('[data-act=open][data-t=nfl]').click(); await sleep(250);
+  D().querySelector('[data-act=fav]').click(); await sleep(250);
+  W().scrollTo(0, F === 'v' ? 170 : 60); await sleep(400);
+  zoom(F === 'v' ? 1.08 : 1.04);
+
+  T0 = performance.now(); window.__start = T0;
+  captions(TL.lines);
+
+  // "Make them prove it." ring pops over the phone
+  await at(L.prove.start + 0.25); $('pop').classList.add('in');
+  await at(L.prove.end + 0.25); $('pop').classList.remove('in');
+
+  // Beat drop on "This is Rings": flash and punch, then tour the three brackets
+  await at(L.intro.start); flash(); zoom(1); punch();
+  await tap('[data-act=back]');
+  await at(wordAt('intro', 'nfl') - 0.4); await tap(D().querySelector('[data-act=open][data-t=nfl]'), false);
+  await at(wordAt('intro', 'march') - 0.3);
+  const cards = D().querySelectorAll('.tc');
+  await scrollApp(cards[1].offsetTop - 60, 700);
+  await at(wordAt('intro', 'tournaments') - 0.1);
+  await scrollApp(cards[2].offsetTop - 60, 600);
+
+  // "Tap a team, and it moves on."
+  await at(L.tap.start - 0.9);
+  await tap(D().querySelector('[data-act=open][data-t=ncaam]'));
+  await scrollApp(F === 'v' ? 520 : 330, 360);
+  for (const i of [0, 2]) await tap(col(0).querySelectorAll('button.tm')[i]);
+  await tap(col(1).querySelectorAll('button.tm')[0]);
+
+  // "Short on time? Fill it with favorites."
+  await at(wordAt('fav', 'fill') - 0.45);
+  await tap('[data-act=fav]');
+  punch();
+  await scrollApp(F === 'v' ? 250 : 120, 450);
+  zoom(F === 'v' ? 1.18 : 1.1, '50% 18%');
+
+  // "Then start a league and drop one link in the chat."
+  await at(L.league.start - 0.2); zoom(1);
+  S.setLocked('nfl', true); S.setResults('nfl', B.fill(S.tournament('nfl'), {}, 'sim', 'all', B.rng(7)));
+  await tap('#tab-leagues');
+  await tap('.lc');
+  await at(wordAt('league', 'link') - 0.35);
+  await tap(D().querySelector('[data-act=copy]'), false);
+  punch();
+
+  // "Every tournament adds up, and whoever wins takes the ring."
+  await at(L.ring.start + 0.1);
+  await scrollApp(F === 'v' ? 300 : 40, 500);
+  zoom(F === 'v' ? 1.12 : 1.0, '50% 45%');
+  await at(wordAt('ring', 'ring') - 0.1); $('pop').classList.add('in'); flash();
+
+  // End card on the music hit
+  await at(L.end.start - 0.05);
+  $('end').classList.add('in'); $('cap').style.opacity = 0;
+  for (const el of document.querySelectorAll('#end .item')) { el.classList.add('in'); await sleep(170); }
+  await at(Number(P.get('len') || 23.3));
+  window.__end = performance.now(); window.__done = true;
+}
+run().catch(e => { window.__error = e.message + ' ' + e.stack; window.__done = true; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+{
+ "duration": 21.684,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your group chat thinks they know ball.",
+   "start": 0.35,
+   "end": 2.081,
+   "words": [
+    {
+     "w": "Your",
+     "t": 0.39
+    },
+    {
+     "w": "group",
+     "t": 0.61
+    },
+    {
+     "w": "chat",
+     "t": 0.87
+    },
+    {
+     "w": "thinks",
+     "t": 1.091
+    },
+    {
+     "w": "they",
+     "t": 1.391
+    },
+    {
+     "w": "know",
+     "t": 1.611
+    },
+    {
+     "w": "ball.",
+     "t": 1.831
+    }
+   ]
+  },
+  {
+   "id": "prove",
+   "text": "Make them prove it.",
+   "start": 2.261,
+   "end": 3.106,
+   "words": [
+    {
+     "w": "Make",
+     "t": 2.301
+    },
+    {
+     "w": "them",
+     "t": 2.513
+    },
+    {
+     "w": "prove",
+     "t": 2.726
+    },
+    {
+     "w": "it.",
+     "t": 2.977
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "text": "This is Rings. Free brackets for the NFL playoffs and both March Madness tournaments.",
+   "start": 3.406,
+   "end": 8.535,
+   "words": [
+    {
+     "w": "This",
+     "t": 3.446
+    },
+    {
+     "w": "is",
+     "t": 3.738
+    },
+    {
+     "w": "Rings.",
+     "t": 3.923
+    },
+    {
+     "w": "Free",
+     "t": 4.364
+    },
+    {
+     "w": "brackets",
+     "t": 4.656
+    },
+    {
+     "w": "for",
+     "t": 5.16
+    },
+    {
+     "w": "the",
+     "t": 5.398
+    },
+    {
+     "w": "NFL",
+     "t": 5.637
+    },
+    {
+     "w": "playoffs",
+     "t": 5.876
+    },
+    {
+     "w": "and",
+     "t": 6.38
+    },
+    {
+     "w": "both",
+     "t": 6.619
+    },
+    {
+     "w": "March",
+     "t": 6.911
+    },
+    {
+     "w": "Madness",
+     "t": 7.255
+    },
+    {
+     "w": "tournaments.",
+     "t": 7.706
+    }
+   ]
+  },
+  {
+   "id": "tap",
+   "text": "Tap a team, and it moves on.",
+   "start": 8.815,
+   "end": 10.265,
+   "words": [
+    {
+     "w": "Tap",
+     "t": 8.855
+    },
+    {
+     "w": "a",
+     "t": 9.054
+    },
+    {
+     "w": "team,",
+     "t": 9.165
+    },
+    {
+     "w": "and",
+     "t": 9.449
+    },
+    {
+     "w": "it",
+     "t": 9.648
+    },
+    {
+     "w": "moves",
+     "t": 9.803
+    },
+    {
+     "w": "on.",
+     "t": 10.091
+    }
+   ]
+  },
+  {
+   "id": "fav",
+   "text": "Short on time? Fill it with favorites.",
+   "start": 10.485,
+   "end": 12.506,
+   "words": [
+    {
+     "w": "Short",
+     "t": 10.525
+    },
+    {
+     "w": "on",
+     "t": 10.823
+    },
+    {
+     "w": "time?",
+     "t": 10.983
+    },
+    {
+     "w": "Fill",
+     "t": 11.318
+    },
+    {
+     "w": "it",
+     "t": 11.571
+    },
+    {
+     "w": "with",
+     "t": 11.731
+    },
+    {
+     "w": "favorites.",
+     "t": 11.984
+    }
+   ]
+  },
+  {
+   "id": "league",
+   "text": "Then start a league and drop one link in the chat.",
+   "start": 12.806,
+   "end": 15.165,
+   "words": [
+    {
+     "w": "Then",
+     "t": 12.846
+    },
+    {
+     "w": "start",
+     "t": 13.071
+    },
+    {
+     "w": "a",
+     "t": 13.336
+    },
+    {
+     "w": "league",
+     "t": 13.438
+    },
+    {
+     "w": "and",
+     "t": 13.744
+    },
+    {
+     "w": "drop",
+     "t": 13.927
+    },
+    {
+     "w": "one",
+     "t": 14.152
+    },
+    {
+     "w": "link",
+     "t": 14.335
+    },
+    {
+     "w": "in",
+     "t": 14.56
+    },
+    {
+     "w": "the",
+     "t": 14.703
+    },
+    {
+     "w": "chat.",
+     "t": 14.886
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "text": "Every tournament adds up, and whoever wins takes the ring.",
+   "start": 15.385,
+   "end": 18.413,
+   "words": [
+    {
+     "w": "Every",
+     "t": 15.425
+    },
+    {
+     "w": "tournament",
+     "t": 15.725
+    },
+    {
+     "w": "adds",
+     "t": 16.257
+    },
+    {
+     "w": "up,",
+     "t": 16.511
+    },
+    {
+     "w": "and",
+     "t": 16.714
+    },
+    {
+     "w": "whoever",
+     "t": 16.922
+    },
+    {
+     "w": "wins",
+     "t": 17.315
+    },
+    {
+     "w": "takes",
+     "t": 17.569
+    },
+    {
+     "w": "the",
+     "t": 17.87
+    },
+    {
+     "w": "ring.",
+     "t": 18.078
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "text": "Rings. Free, no betting. Link in bio.",
+   "start": 18.813,
+   "end": 21.484,
+   "words": [
+    {
+     "w": "Rings.",
+     "t": 18.853
+    },
+    {
+     "w": "Free,",
+     "t": 19.36
+    },
+    {
+     "w": "no",
+     "t": 19.751
+    },
+    {
+     "w": "betting.",
+     "t": 19.964
+    },
+    {
+     "w": "Link",
+     "t": 20.593
+    },
+    {
+     "w": "in",
+     "t": 20.929
+    },
+    {
+     "w": "bio.",
+     "t": 21.142
+    }
+   ]
+  }
+ ]
+}
