@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rings ad stage (leagues cut)</title>
+<!-- Motion-graphics ad about leagues across every sport. ?f=v (1080x1920) or ?f=h (1920x1080).
+     Scenes and word-by-word captions follow timeline3.json, made with the voiceover. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:#1747c9}
+body{font-family:Barlow,sans-serif;color:#fff}
+#stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 80% 100%,#2a5ef0 0%,#1747c9 45%,#0f37a8 100%)}
+.v #stage{width:1080px;height:1920px}.h #stage{width:1920px;height:1080px}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.g1{width:900px;height:900px;left:-420px;top:-380px;border:70px solid rgba(245,184,0,.09)}
+.g2{width:1300px;height:1300px;right:-650px;bottom:-700px;background:radial-gradient(circle,rgba(255,255,255,.13),rgba(255,255,255,0) 62%)}
+.bc{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800}
+
+/* captions */
+#cap{position:absolute;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 .28em;font:800 112px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-align:center;transition:opacity .2s}
+.v #cap{left:50px;right:50px;top:110px;height:440px}
+.h #cap{left:70px;width:660px;top:0;bottom:0;justify-content:flex-start;text-align:left;font-size:100px}
+#cap span{display:inline-block;opacity:0;transform:translateY(30px) scale(.85);transition:opacity .12s,transform .22s cubic-bezier(.2,1.6,.4,1),color .1s;text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 30px rgba(0,0,0,.25)}
+#cap span.on{opacity:1;transform:none}
+#cap span.now{color:#f5b800}
+
+/* scene box: designed at 1000x1200 */
+#box{position:absolute;width:1000px;height:1200px;z-index:5}
+.v #box{left:40px;top:600px}
+.h #box{left:930px;top:115px;transform:scale(.8);transform-origin:0 0}
+.scene{position:absolute;inset:0;opacity:0;transform:scale(.92) translateY(40px);transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+.scene.in{opacity:1;transform:none}
+.scene.out{opacity:0;transform:scale(1.06) translateY(-30px)}
+.pop{opacity:0;transform:scale(.6) translateY(30px);transition:opacity .2s,transform .38s cubic-bezier(.2,1.5,.4,1)}
+.pop.in{opacity:1;transform:none}
+.card{background:#fff;color:#11141b;border-radius:44px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+
+/* chat */
+.chat{position:absolute;left:60px;right:60px;top:30px;height:900px;padding:0 0 30px;overflow:hidden;display:flex;flex-direction:column}
+.chat .head{display:flex;align-items:center;gap:20px;padding:28px 34px;border-bottom:2px solid #e8ebf2}
+.chat .gico{width:84px;height:84px;border-radius:50%;background:#1747c9;display:grid;place-items:center}
+.chat .gico svg{width:58px}
+.chat .head b{font:800 44px "Barlow Condensed",sans-serif;display:block}
+.chat .head small{font-size:28px;color:#5a6172;font-weight:600}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:24px 30px 0}
+.msg{max-width:78%;font-size:40px;font-weight:600;line-height:1.2}
+.msg i{display:block;font-style:normal;font-size:26px;color:#5a6172;font-weight:700;margin:0 0 6px 18px}
+.msg p{margin:0;padding:22px 30px;border-radius:36px;background:#eef1f7}
+.msg.me{align-self:flex-end}.msg.me p{background:#1747c9;color:#fff}
+.invite{background:#fff!important;border:3px solid #1747c9;color:#11141b!important;display:flex;align-items:center;gap:22px}
+.invite .ri{width:90px;flex:none}
+.invite b{font:800 44px "Barlow Condensed",sans-serif;display:block}
+.invite small{font-size:28px;color:#5a6172}
+
+/* settle */
+.slam{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center}
+.slam .rg{width:420px;margin:0 auto;opacity:0;transform:scale(2.4) rotate(-20deg);transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .15s}
+.slam.in .rg{opacity:1;transform:none}
+.slam .wm{font:800 190px/1 "Barlow Condensed",sans-serif;margin-top:20px;opacity:0;transform:translateY(40px);transition:all .4s .25s cubic-bezier(.2,1.4,.4,1)}
+.slam.in .wm{opacity:1;transform:none}
+
+/* create league */
+.create{position:absolute;left:80px;right:80px;top:40px;padding:50px}
+.create h3{font:800 60px "Barlow Condensed",sans-serif;margin:0 0 26px}
+.field{border:3px solid #d8dde8;border-radius:24px;padding:24px 28px;font-size:44px;font-weight:700;min-height:104px}
+.field .cur{display:inline-block;width:4px;height:48px;background:#1747c9;vertical-align:-8px;margin-left:4px;animation:bl .8s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.btn{margin-top:28px;background:#1747c9;color:#fff;border-radius:999px;padding:26px;text-align:center;font:800 46px "Barlow Condensed",sans-serif;transition:transform .15s}
+.btn.press{transform:scale(.95)}
+.joined{position:absolute;left:80px;right:80px;top:560px;padding:44px 50px}
+.joined h4{margin:0 0 24px;font:800 52px "Barlow Condensed",sans-serif;display:flex;justify-content:space-between}
+.joined h4 span{color:#1747c9}
+.avs{display:flex;gap:22px;flex-wrap:wrap}
+.av{width:120px;text-align:center;font-weight:700;font-size:28px;color:#5a6172}
+.av div{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 56px "Barlow Condensed",sans-serif;margin-bottom:8px;box-shadow:0 8px 18px rgba(0,0,0,.15)}
+
+/* calendar */
+.cal{position:absolute;left:40px;right:40px;top:80px;padding:44px 40px}
+.cal h3{margin:0 0 26px;font:800 54px "Barlow Condensed",sans-serif;color:#11141b}
+.months{display:grid;grid-template-columns:150px repeat(12,1fr);font-size:24px;font-weight:700;color:#5a6172;margin-bottom:10px}
+.lanes{position:relative}
+.lane{display:grid;grid-template-columns:150px 1fr;align-items:center;height:92px;border-top:2px solid #eef1f7}
+.lane b{font:800 32px "Barlow Condensed",sans-serif;color:#11141b}
+.track{position:relative;height:44px;background:#eef1f7;border-radius:12px}
+.seg{position:absolute;top:0;bottom:0;border-radius:10px;opacity:.18;transition:opacity .3s}
+.seg.lit{opacity:1}
+.playhead{position:absolute;top:-12px;bottom:-6px;width:6px;background:#f5b800;border-radius:3px;left:150px;box-shadow:0 0 0 6px rgba(245,184,0,.25)}
+
+/* sports */
+.sgrid{position:absolute;left:40px;right:40px;top:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.sp{height:330px;border-radius:40px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.sp svg{width:120px;height:120px}
+.sp b{font:800 58px/1 "Barlow Condensed",sans-serif}
+.sp small{display:block;font-size:28px;font-weight:600;opacity:.85;margin-top:8px}
+.sp::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+
+/* modes */
+.modes{position:absolute;left:40px;right:40px;top:40px;display:grid;gap:30px}
+.mode{padding:40px;height:520px;position:relative}
+.mode h3{margin:0;font:800 64px "Barlow Condensed",sans-serif}
+.mode .sub{font-size:30px;color:#5a6172;font-weight:600;margin-top:4px}
+.tagc{position:absolute;right:36px;top:40px;background:#fff3c4;color:#7a5600;border-radius:999px;padding:8px 22px;font-size:28px;font-weight:800}
+.brk{position:absolute;left:40px;right:40px;bottom:40px;height:330px}
+.brk path{fill:none;stroke:#1747c9;stroke-width:8;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.6s ease}
+.brk.in path{stroke-dashoffset:0}
+.brk text{font:800 30px Barlow,sans-serif;fill:#11141b}
+.roster{position:absolute;left:40px;right:40px;bottom:36px;display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:110px 1fr 130px;align-items:center;background:#f4f6fb;border-radius:20px;padding:16px 22px;font-size:32px;font-weight:700}
+.rrow .pos{background:#1747c9;color:#fff;border-radius:12px;text-align:center;padding:6px 0;font-size:26px}
+.rrow .pts{text-align:right;font:800 40px "Barlow Condensed",sans-serif;color:#1747c9}
+
+/* rings */
+.rgrid{position:absolute;left:30px;right:30px;top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 20px}
+.rs{text-align:center}
+.rs .rr{width:250px;margin:0 auto;filter:drop-shadow(0 20px 22px rgba(0,0,0,.3))}
+.rs .rr.off{filter:grayscale(1) brightness(1.6) opacity(.35)}
+.rs b{display:block;font:800 40px "Barlow Condensed",sans-serif;margin-top:6px}
+.plus{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:860px;background:#f5b800;color:#1a1300;border-radius:999px;padding:18px 46px;font:800 56px "Barlow Condensed",sans-serif;white-space:nowrap}
+
+/* champion */
+.board{position:absolute;left:50px;right:50px;top:60px;padding:40px}
+.board h3{margin:0 0 6px;font:800 58px "Barlow Condensed",sans-serif}
+.board .sub{font-size:28px;color:#5a6172;font-weight:600;margin-bottom:22px}
+.rows{position:relative;height:620px}
+.row{position:absolute;left:0;right:0;height:112px;display:grid;grid-template-columns:70px 1fr auto 150px;align-items:center;gap:16px;padding:0 24px;border-radius:24px;transition:top .7s cubic-bezier(.3,.8,.3,1),background .3s;font-size:38px;font-weight:700}
+.row .rk{font:800 50px "Barlow Condensed",sans-serif;color:#9aa1b2}
+.row .ri{display:flex;gap:6px;justify-content:flex-end;min-width:200px}.row .ri span{width:46px;flex:none;display:block}
+.row .pt{text-align:right;font:800 48px "Barlow Condensed",sans-serif}
+.row.me{background:#1747c9;color:#fff}.row.me .rk{color:#f5b800}
+.crown{position:absolute;left:0;right:0;top:880px;text-align:center;white-space:nowrap}
+.crown b{display:inline-block;background:#f5b800;color:#1a1300;border-radius:999px;padding:20px 50px;font:800 62px "Barlow Condensed",sans-serif;text-transform:uppercase;box-shadow:0 12px 0 #b88900}
+
+/* roast */
+.roast{position:absolute;left:70px;right:70px;top:110px;background:#d62828;border-radius:44px;padding:60px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.roast big{display:block;font:800 220px/1 "Barlow Condensed",sans-serif}
+.roast p{font-size:54px;font-weight:700;margin:16px 0 0;line-height:1.15}
+.roast small{display:block;margin-top:26px;font-size:30px;opacity:.85;font-weight:600}
+.reacts{position:absolute;left:70px;right:70px;top:820px;display:flex;flex-direction:column;gap:18px}
+.reacts .msg{max-width:70%}.reacts .msg p{color:#11141b}.reacts .msg i{color:#dbe5ff}.reacts .msg.me p{color:#fff}
+
+/* end card */
+#end{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 80% at 50% 110%,#2a5ef0,#1747c9 55%,#0f37a8);opacity:0;transition:opacity .25s;pointer-events:none;padding:60px}
+#end.in{opacity:1}
+#end .it{opacity:0;transform:translateY(50px) scale(.9);transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+#end .it.in{opacity:1;transform:none}
+.rings6{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin-bottom:40px}
+.rings6 span{width:130px}.rings6 span:nth-child(3),.rings6 span:nth-child(4){width:170px}
+.brand{display:flex;align-items:center;gap:22px;justify-content:center;font:800 170px/1 "Barlow Condensed",sans-serif}
+.brand span{width:150px}
+.line1{font:800 76px/1.05 "Barlow Condensed",sans-serif;margin-top:26px;text-transform:uppercase}
+.chips{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;max-width:960px}
+.chips b{background:rgba(0,0,0,.24);border-radius:999px;padding:10px 26px;font-size:34px;font-weight:700}
+.cta{display:inline-block;margin-top:46px;background:#f5b800;color:#1a1300;border-radius:999px;padding:28px 66px;font:800 64px "Barlow Condensed",sans-serif;text-transform:uppercase;box-shadow:0 14px 0 #b88900}
+.fine{margin-top:34px;font-size:30px;color:#c9d6ff;font-weight:600}
+.h .rings6 span{width:100px}.h .rings6 span:nth-child(3),.h .rings6 span:nth-child(4){width:130px}
+.h .brand{font-size:130px}.h .brand span{width:115px}.h .line1{font-size:62px}.h .chips b{font-size:28px}.h .cta{font-size:52px;margin-top:36px}.h .fine{font-size:26px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:40;pointer-events:none}
+#flash.go{animation:fl .35s ease-out}
+@keyframes fl{0%{opacity:.6}100%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translate(-14px,6px)}40%{transform:translate(12px,-8px)}60%{transform:translate(-8px,4px)}80%{transform:translate(6px,-2px)}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div id="cap"></div>
+  <div id="box">
+    <!-- 1 group chat argument -->
+    <section class="scene" id="s-chat">
+      <div class="chat card">
+        <div class="head"><div class="gico" data-ring="#d62828"></div><div><b>The Group Chat</b><small>Marcus, Dani, Theo, Priya, Jake</small></div></div>
+        <div class="msgs" id="msgs"></div>
+      </div>
+    </section>
+    <!-- 2 Rings settles it -->
+    <section class="scene" id="s-settle"><div class="slam" id="slam"><div class="rg" data-ring="#d62828"></div><div class="wm">Rings</div></div></section>
+    <!-- 3 create a league + invite -->
+    <section class="scene" id="s-league">
+      <div class="create card"><h3>Create a league</h3><div class="field"><span id="typed"></span><span class="cur"></span></div><div class="btn" id="createBtn">Create league</div></div>
+      <div class="joined card pop" id="joined"><h4>The Group Chat <span id="count">1 player</span></h4><div class="avs" id="avs"></div></div>
+    </section>
+    <!-- 4 all year calendar -->
+    <section class="scene" id="s-year"><div class="cal card"><h3>Your league's season</h3><div class="months" id="months"></div><div class="lanes" id="lanes"><div class="playhead" id="ph"></div></div></div></section>
+    <!-- 5 every sport -->
+    <section class="scene" id="s-sports"><div class="sgrid" id="sgrid"></div></section>
+    <!-- 6 brackets + fantasy -->
+    <section class="scene" id="s-modes">
+      <div class="modes">
+        <div class="mode card pop" id="modeB"><h3>Brackets</h3><div class="sub">Every playoff and tournament</div>
+          <svg class="brk" id="brk" viewBox="0 0 840 330"><path d="M10 30H180V100H330M10 170H180V100M10 200H180V270H330M10 330H180V270M330 100V185H500M330 270V185"/><path d="M830 30H660V100H510M830 170H660V100M830 200H660V270H510M830 330H660V270M510 100V185H500M510 270V185"/><text x="360" y="150">CHAMP</text></svg></div>
+        <div class="mode card pop" id="modeF"><h3>Fantasy</h3><div class="sub">Every season, every sport</div><span class="tagc">Coming 2027</span>
+          <div class="roster"><div class="rrow"><span class="pos">QB</span><span>Your quarterback</span><span class="pts">24.6</span></div><div class="rrow"><span class="pos">RB</span><span>Your running back</span><span class="pts">18.2</span></div><div class="rrow"><span class="pos">WR</span><span>Your receiver</span><span class="pts">21.9</span></div></div></div>
+      </div>
+    </section>
+    <!-- 7 a ring for every sport -->
+    <section class="scene" id="s-rings"><div class="rgrid" id="rgrid"></div><div class="plus pop" id="plus">+1 ring</div></section>
+    <!-- 8 champion of everything -->
+    <section class="scene" id="s-champ">
+      <div class="board card"><h3>The Group Chat</h3><div class="sub">Season standings · every sport</div><div class="rows" id="rows"></div></div>
+      <div class="crown pop" id="crown"><b>Champion of everything</b></div>
+    </section>
+    <!-- 9 trash talk -->
+    <section class="scene" id="s-trash">
+      <div class="roast pop" id="roast"><big>14 min</big><p>That's how long Jake's bracket survived.</p><small>Roast card · share to the chat</small></div>
+      <div class="reacts" id="reacts"></div>
+    </section>
+  </div>
+  <section id="end">
+    <div class="rings6 it" id="rings6"></div>
+    <div class="brand it"><span data-ring="#d62828"></span>Rings</div>
+    <div class="line1 it">One league. Every sport. All year.</div>
+    <div class="chips it"><b>NFL</b><b>College football</b><b>NBA</b><b>MLB</b><b>Men's hoops</b><b>Women's hoops</b></div>
+    <div class="it"><span class="cta" id="ctaText">Start your league · link in bio</span></div>
+    <div class="fine it">Free · No betting · Brackets live now, more sports in 2027</div>
+  </section>
+  <div id="flash"></div>
+</div>
+
+<script>
+{
+const P = new URLSearchParams(location.search);
+const F = P.get('f') === 'h' ? 'h' : 'v';
+document.documentElement.className = F;
+if (P.get('cta')) document.getElementById('ctaText').textContent = P.get('cta');
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let uid = 0;
+const ring = gem => { const i = uid++; return `<svg viewBox="0 0 120 120" style="width:100%;height:auto;display:block"><defs><linearGradient id="rgG${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#a87300"/></linearGradient><radialGradient id="rgM${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${gem}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><circle cx="60" cy="74" r="32" fill="none" stroke="url(#rgG${i})" stroke-width="13"/><path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#rgG${i})" stroke="#a87300" stroke-width="1.5"/><path d="M34 33 Q60 20 86 33" fill="none" stroke="#fff6cc" stroke-width="2" opacity=".8"/><circle cx="60" cy="39" r="13" fill="url(#rgM${i})" stroke="#fff2b0" stroke-width="2.5"/></svg>`; };
+document.querySelectorAll('[data-ring]').forEach(e => e.innerHTML = ring(e.dataset.ring));
+
+const SPORTS = [
+  { n: 'NFL', c: '#2a5bd7', s: 'Playoff bracket + fantasy', i: 'fb' },
+  { n: 'College football', c: '#e8730c', s: 'Bowls, CFP + fantasy', i: 'fb' },
+  { n: 'NBA', c: '#d62828', s: 'Playoff bracket + fantasy', i: 'bb' },
+  { n: 'MLB', c: '#1d3557', s: 'Postseason + fantasy', i: 'base' },
+  { n: "Men's college hoops", c: '#0d8a7a', s: 'March Madness + fantasy', i: 'bb' },
+  { n: "Women's college hoops", c: '#c2185b', s: 'March Madness + fantasy', i: 'bb' }
+];
+const ICON = {
+  fb: '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="44" ry="27" transform="rotate(-35 50 50)" fill="#fff"/><path d="M33 67L67 33M42 52l6 6M48 46l6 6M54 40l6 6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+  bb: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff"/><path d="M8 50h84M50 8v84M20 20c16 16 16 44 0 60M80 20c-16 16-16 44 0 60" stroke="currentColor" stroke-width="5" fill="none"/></svg>',
+  base: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff"/><path d="M26 18c12 18 12 46 0 64M74 18c-12 18-12 46 0 64" stroke="#d62828" stroke-width="5" fill="none" stroke-dasharray="6 6"/></svg>'
+};
+$('sgrid').innerHTML = SPORTS.map((s, i) => `<div class="sp pop" id="sp${i}" style="background:${s.c};color:${s.c}"><div>${ICON[s.i]}</div><div style="color:#fff"><b>${s.n}</b><small>${s.s}</small></div></div>`).join('');
+$('rgrid').innerHTML = SPORTS.map((s, i) => `<div class="rs pop" id="rs${i}"><div class="rr${i ? ' off' : ''}" id="rr${i}">${ring(s.c)}</div><b>${s.n.replace(' college hoops', ' hoops')}</b></div>`).join('');
+$('rings6').innerHTML = SPORTS.map(s => `<span>${ring(s.c)}</span>`).join('');
+
+// calendar lanes (approximate seasons, month index 0-11 with fractions)
+const LANES = [['NFL', '#2a5bd7', [[8.1, 12], [0, 1.3]]], ['CFB', '#e8730c', [[7.7, 12], [0, 0.7]]], ['NBA', '#d62828', [[9.7, 12], [0, 5.7]]], ['MLB', '#1d3557', [[2.8, 10.1]]], ["Men's", '#0d8a7a', [[10.1, 12], [0, 3.2]]], ["Women's", '#c2185b', [[10.1, 12], [0, 3.2]]]];
+$('months').innerHTML = '<span></span>' + 'JFMAMJJASOND'.split('').map(m => `<span>${m}</span>`).join('');
+$('lanes').insertAdjacentHTML('afterbegin', LANES.map(([n, c, rs]) => `<div class="lane"><b>${n}</b><div class="track">${rs.map(([a, b]) => `<span class="seg" data-a="${a}" data-b="${b}" style="left:${a / 12 * 100}%;width:${(b - a) / 12 * 100}%;background:${c}"></span>`).join('')}</div></div>`).join(''));
+
+const CHAT = [['Marcus', 'Bills win it all. Not close.'], ['Dani', '49ers by 20.'], ['Theo', 'None of y\u2019all watch baseball'], ['Priya', 'Women\u2019s March Madness > everything'], ['Jake', 'I\u2019m literally never wrong']];
+const AV = [['You', '#1747c9'], ['Marcus', '#0d8a7a'], ['Dani', '#c2185b'], ['Theo', '#e8730c'], ['Priya', '#1d3557'], ['Jake', '#11141b']];
+const ROWS0 = [['Dani', 2, 1480], ['Marcus', 1, 1452], ['You', 2, 1440], ['Theo', 1, 1395], ['Priya', 0, 1350]];
+
+// clock
+let T0 = 0;
+const now = () => (performance.now() - T0) / 1000;
+const at = async t => { const d = t - now(); if (d > 0) await sleep(d * 1000); };
+const flash = () => { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+let cur = null;
+const show = id => { if (cur) { const o = $(cur); o.classList.remove('in'); o.classList.add('out'); setTimeout(() => o.classList.remove('out'), 500); } cur = id; $(id).classList.add('in'); };
+
+function captions(lines) {
+  const groups = [];
+  for (const l of lines) {
+    let g = [];
+    l.words.forEach((w, i) => { g.push(w); if (g.length === 3 || /[.,?]$/.test(w.w) || i === l.words.length - 1) { groups.push(g); g = []; } });
+  }
+  (async () => {
+    for (const g of groups) {
+      await at(g[0].t - 0.02);
+      $('cap').innerHTML = g.map(w => `<span>${w.w.replace(/[.,]$/, '')}</span>`).join('');
+      const spans = [...$('cap').children];
+      for (let i = 0; i < g.length; i++) { await at(g[i].t); spans.forEach(s => s.classList.remove('now')); spans[i].classList.add('on', 'now'); }
+    }
+  })();
+}
+
+async function run() {
+  const TL = await (await fetch('timeline3.json', { cache: 'no-store' })).json();
+  const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+  const W = (id, word, n = 0) => { const ws = L[id].words.filter(w => w.w.replace(/[^A-Za-z']/g, '').toLowerCase() === word.toLowerCase()); return (ws[n] || L[id].words[0]).t; };
+  await document.fonts.ready; await sleep(500);
+  T0 = performance.now(); window.__start = T0;
+  captions(TL.lines);
+
+  // 1. group chat argument
+  show('s-chat');
+  const msgs = $('msgs');
+  const span = L.hook.end - L.hook.start;
+  for (let i = 0; i < CHAT.length; i++) {
+    await at(0.15 + i * (span / CHAT.length));
+    msgs.insertAdjacentHTML('beforeend', `<div class="msg pop"><i>${CHAT[i][0]}</i><p>${CHAT[i][1]}</p></div>`);
+    const m = msgs.lastElementChild; void m.offsetWidth; m.classList.add('in');
+    if (msgs.children.length > 4) msgs.firstElementChild.remove();
+  }
+
+  // 2. Rings settles it (beat drop)
+  await at(L.settle.start); flash(); $('stage').classList.add('shake'); show('s-settle'); $('slam').classList.add('in');
+  setTimeout(() => $('stage').classList.remove('shake'), 400);
+
+  // 3. create a league, friends join
+  await at(L.league.start - 0.15); show('s-league');
+  const name = 'The Group Chat';
+  for (let i = 1; i <= name.length; i++) { $('typed').textContent = name.slice(0, i); await sleep(40); }
+  await at(W('league', 'friends') - 0.1); $('createBtn').classList.add('press'); await sleep(140); $('createBtn').classList.remove('press');
+  $('joined').classList.add('in');
+  const avs = $('avs');
+  await sleep(150);
+  for (let i = 0; i < AV.length; i++) {
+    avs.insertAdjacentHTML('beforeend', `<div class="av pop"><div style="background:${AV[i][1]}">${AV[i][0][0]}</div>${AV[i][0]}</div>`);
+    const a = avs.lastElementChild; void a.offsetWidth; a.classList.add('in');
+    $('count').textContent = (i + 1) + (i ? ' players' : ' player');
+    await sleep(i === 0 ? 400 : 260);
+  }
+
+  // 4. all year
+  await at(L.allyear.start - 0.1); show('s-year');
+  const ph = $('ph'), segs = [...document.querySelectorAll('.seg')];
+  const trackLeft = 150, trackW = $('lanes').clientWidth - 150;
+  const yStart = performance.now(), yDur = (L.allyear.end - L.allyear.start + 0.2) * 1000;
+  await new Promise(res => {
+    const step = () => {
+      const p = Math.min(1, (performance.now() - yStart) / yDur), m = p * 12;
+      ph.style.left = (trackLeft + trackW * p) + 'px';
+      segs.forEach(s => { if (m >= +s.dataset.a) s.classList.add('lit'); });
+      if (p < 1) requestAnimationFrame(step); else res();
+    };
+    requestAnimationFrame(step);
+  });
+
+  // 5. every sport, one card per name
+  await at(L.sports.start - 0.1); show('s-sports');
+  const keys = [['sports', 'nfl'], ['sports', 'college', 0], ['sports', 'nba'], ['sports', 'mlb'], ['sports', "men's"], ['sports', "women's"]];
+  for (let i = 0; i < 6; i++) { await at(W(keys[i][0], keys[i][1], keys[i][2] || 0) - 0.08); $('sp' + i).classList.add('in'); }
+
+  // 6. brackets + fantasy
+  await at(L.modes.start - 0.1); show('s-modes');
+  $('modeB').classList.add('in'); await sleep(200); $('brk').classList.add('in');
+  await at(W('modes', 'fantasy') - 0.1); $('modeF').classList.add('in');
+
+  // 7. a ring for every sport
+  await at(L.ring.start - 0.1); show('s-rings');
+  for (let i = 0; i < 6; i++) { $('rs' + i).classList.add('in'); await sleep(110); }
+  await at(W('ring', 'ring') - 0.1); flash(); $('rr0').classList.remove('off'); $('plus').classList.add('in');
+  for (let i = 1; i < 4; i++) { await sleep(110); $('rr' + i).classList.remove('off'); }
+
+  // 8. champion of everything: you climb to #1
+  await at(L.champ.start - 0.1); show('s-champ');
+  const rows = $('rows');
+  rows.innerHTML = ROWS0.map(([n, r, p], i) => `<div class="row${n === 'You' ? ' me' : ''}" data-n="${n}" style="top:${i * 124}px"><span class="rk">${i + 1}</span><span>${n}</span><span class="ri">${Array.from({ length: r }, () => '<span>' + ring('#f5b800') + '</span>').join('')}</span><span class="pt">${p.toLocaleString()}</span></div>`).join('');
+  await at(W('champ', 'top'));
+  const me = rows.querySelector('[data-n="You"]');
+  me.querySelector('.pt').textContent = '1,516';
+  me.querySelector('.ri').insertAdjacentHTML('beforeend', '<span>' + ring('#f5b800') + '</span><span>' + ring('#f5b800') + '</span>');
+  const order = ['You', 'Dani', 'Marcus', 'Theo', 'Priya'];
+  order.forEach((n, i) => { const r = rows.querySelector(`[data-n="${n}"]`); r.style.top = i * 124 + 'px'; r.querySelector('.rk').textContent = i + 1; });
+  await at(W('champ', 'champion') - 0.1); flash(); $('crown').classList.add('in');
+
+  // 9. trash talk
+  await at(L.trash.start - 0.1); show('s-trash');
+  $('roast').classList.add('in');
+  const reacts = $('reacts');
+  for (const [who, txt, mine] of [['Marcus', 'LMAOOO', 0], ['Dani', 'Jake stay humble', 0], ['You', 'Rings don\u2019t lie', 1]]) {
+    await sleep(380);
+    reacts.insertAdjacentHTML('beforeend', `<div class="msg pop${mine ? ' me' : ''}"><i>${who}</i><p>${txt}</p></div>`);
+    const m = reacts.lastElementChild; void m.offsetWidth; m.classList.add('in');
+  }
+
+  // 10. end card on the music hit
+  await at(L.end.start - 0.05); flash();
+  $('end').classList.add('in'); $('cap').style.opacity = 0;
+  for (const el of document.querySelectorAll('#end .it')) { el.classList.add('in'); await sleep(160); }
+  await at(Number(P.get('len') || 31.2));
+  window.__end = performance.now(); window.__done = true;
+}
+run().catch(e => { window.__error = e.message + ' ' + e.stack; window.__done = true; });
+}
+</script>
+</body>
+</html>

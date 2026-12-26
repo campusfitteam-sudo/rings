@@ -1,5 +1,9 @@
 # Rings marketing videos
 
+**Current ad: `stage3.html` + `timeline3.json`** (leagues with friends, every sport). Built with `tools/vo3.py` (Kokoro TTS, voice af_heart), `tools/music3.py` (original beat timed to the voiceover) and `tools/rec3.js` (record + mix).
+
+Older cuts:
+
 - `stage.html`: the first silent cut (captions + app demo).
 - `stage2.html` + `timeline.json`: the voiceover ad. Scenes and word-by-word captions follow the voiceover timing.
 - `tools/vo.py`: makes the voiceover with Piper TTS (voice `en-us-libritts-high`, speaker 368) and writes `timeline.json`.
@@ -10,5 +14,5 @@ Rebuild order: `vo.py` → copy `timeline.json` here → `music.py` → serve th
 
 ## Credits
 
-Voice: Piper TTS `en-us-libritts-high`, trained on the LibriTTS dataset (CC BY 4.0, https://www.openslr.org/60/). Include this credit where you post the videos.
+Current ad voice: Kokoro TTS (Apache 2.0). Older voiceover cut: Piper TTS `en-us-libritts-high`, LibriTTS dataset (CC BY 4.0, credit required).
 Music: original, made for Rings.
