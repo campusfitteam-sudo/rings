@@ -56,7 +56,7 @@ main{max-width:1240px;margin:0 auto;padding:26px max(16px,3vw) 60px}
 .kv b{display:block;font:800 24px "Barlow Condensed",sans-serif}
 .kv span{font-size:13px;color:var(--soft)}
 .champ{display:flex;align-items:center;gap:10px;font-weight:600}
-.champ svg{width:34px;height:34px;flex:none}
+.champ svg{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 6px rgba(0,200,255,.6))}
 .tc .btn{margin-top:auto}
 
 /* bracket view */
@@ -135,7 +135,7 @@ tr.me td{background:var(--tint)}
 .rank{font:800 22px "Barlow Condensed",sans-serif;color:var(--soft)}
 tr:first-child .rank{color:var(--blue-ink)}
 .rings{display:flex;gap:2px}
-.rings svg{width:24px;height:24px}
+.rings svg{width:24px;height:24px;filter:drop-shadow(0 0 4px rgba(0,200,255,.6))}
 
 /* results desk */
 .adm{display:grid;gap:16px}

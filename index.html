@@ -37,7 +37,7 @@ img{max-width:100%;height:auto;display:block}
 .btn.gold{background:var(--blue);color:#01121f;box-shadow:var(--glow)}.btn.gold:hover{background:#7fe6ff}
 .btn.blue{background:var(--blue);color:#01121f;box-shadow:0 0 18px rgba(0,200,255,.3)}.btn.blue:hover{filter:brightness(1.1)}
 .btn.ghost{color:#eef2f8;box-shadow:inset 0 0 0 2px rgba(63,214,255,.55)}.btn.ghost:hover{box-shadow:inset 0 0 0 2px #3fd6ff,0 0 18px rgba(0,200,255,.35)}
-.ring svg{display:block;width:100%;height:auto}
+.ring svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 10px rgba(0,200,255,.55))}
 
 /* nav */
 nav.top{position:sticky;top:0;z-index:20;background:rgba(5,7,12,.88);backdrop-filter:blur(10px);color:#fff;padding:0 max(5vw,16px);border-bottom:1px solid rgba(63,214,255,.25)}
@@ -107,8 +107,7 @@ nav.top .btn{min-height:42px;padding:0 18px;font-size:16px}
 .invite small{display:block;color:var(--soft);margin-top:8px;font-size:14px}
 .rings3{display:flex;align-items:flex-end;justify-content:center;gap:4%;width:100%;padding-bottom:36px;margin:auto}
 .rings3 .ring{width:26%}.rings3 .ring:nth-child(2){width:34%}
-.rings3 .ring:nth-child(odd){filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
-.rings3 .ring:nth-child(2){filter:drop-shadow(0 16px 18px rgba(0,0,0,.25))}
+
 
 /* scoring */
 .score{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -406,7 +405,7 @@ footer .fine{max-width:1200px;margin:34px auto 0;padding-top:20px;border-top:1px
 let uid = 0;
 const ring = gem => {
   const i = uid++;
-  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#a87300"/></linearGradient><radialGradient id="m${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${gem}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><circle cx="60" cy="74" r="32" fill="none" stroke="url(#g${i})" stroke-width="13"/><circle cx="60" cy="74" r="25" fill="none" stroke="#7a5400" stroke-width="1.5" opacity=".45"/><path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#g${i})" stroke="#a87300" stroke-width="1.5"/><path d="M34 33 Q60 20 86 33" fill="none" stroke="#fff6cc" stroke-width="2" opacity=".8"/><circle cx="60" cy="39" r="13" fill="url(#m${i})" stroke="#fff2b0" stroke-width="2.5"/></svg>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fcff"/><stop offset=".3" stop-color="#62d9ff"/><stop offset=".6" stop-color="#0a74da"/><stop offset="1" stop-color="#022a5e"/></linearGradient><radialGradient id="m${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#3fd6ff"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><circle cx="60" cy="74" r="32" fill="none" stroke="url(#g${i})" stroke-width="13"/><circle cx="60" cy="74" r="25" fill="none" stroke="#021f45" stroke-width="1.5" opacity=".45"/><path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#g${i})" stroke="#021f45" stroke-width="1.5"/><path d="M34 33 Q60 20 86 33" fill="none" stroke="#b5f6ff" stroke-width="2" opacity=".8"/><circle cx="60" cy="39" r="13" fill="url(#m${i})" stroke="#b5f6ff" stroke-width="2.5"/></svg>`;
 };
 document.querySelectorAll('.ring[data-gem]').forEach(e => { e.innerHTML = ring(e.dataset.gem); });
 

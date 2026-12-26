@@ -12,11 +12,11 @@ let uid = 0;
 const ring = function (gem, label) {
   const i = uid++;
   return '<svg viewBox="0 0 120 120" role="img" aria-label="' + esc(label || 'Ring') + '">' +
-    '<defs><linearGradient id="rg' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#a87300"/></linearGradient>' +
-    '<radialGradient id="rm' + i + '" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="' + gem + '"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>' +
+    '<defs><linearGradient id="rg' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fcff"/><stop offset=".3" stop-color="#62d9ff"/><stop offset=".6" stop-color="#0a74da"/><stop offset="1" stop-color="#022a5e"/></linearGradient>' +
+    '<radialGradient id="rm' + i + '" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#3fd6ff"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>' +
     '<circle cx="60" cy="74" r="32" fill="none" stroke="url(#rg' + i + ')" stroke-width="13"/>' +
-    '<path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#rg' + i + ')" stroke="#a87300" stroke-width="1.5"/>' +
-    '<circle cx="60" cy="39" r="13" fill="url(#rm' + i + ')" stroke="#fff2b0" stroke-width="2.5"/></svg>';
+    '<path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#rg' + i + ')" stroke="#021f45" stroke-width="1.5"/>' +
+    '<circle cx="60" cy="39" r="13" fill="url(#rm' + i + ')" stroke="#b5f6ff" stroke-width="2.5"/></svg>';
 };
 const GEM = { nfl: '#2a5bd7', ncaam: '#0d8a7a', ncaaw: '#c2185b' };
 document.querySelectorAll('.lr').forEach(function (e) { e.innerHTML = '<img src="icons/logo.svg" alt="Grizzly Sports logo">'; });
