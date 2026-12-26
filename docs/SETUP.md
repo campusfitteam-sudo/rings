@@ -1,4 +1,4 @@
-# Putting Goated online: step by step
+# Putting Grizzly Sports online: step by step
 
 This guide assumes no coding experience. You'll create three free accounts, copy and paste a few things, and click some buttons. Plan on about an hour. If anything looks different from what's described here, take a screenshot and ask Claude.
 
@@ -104,7 +104,7 @@ Supabase needs to know your site's address so sign-in links bring people back to
 
 - [ ] **Sign-in emails:** Supabase's built-in email sender only sends a few emails per hour. That's fine for testing with friends, but before a real launch, connect an email service under **Authentication > Emails > SMTP settings**. Resend, Postmark and Amazon SES all work; Resend has a free tier and a Supabase guide.
 - [ ] **Legal pages:** fill in the highlighted blanks in `legal/terms.html` and `legal/privacy.html` (your support email, your state and your hosting provider), and have a lawyer review both.
-- [ ] **Trademark:** search "Goated" for games and apps at [uspto.gov](https://www.uspto.gov/trademarks/search) before you spend on branding.
+- [ ] **Trademark:** search "Grizzly Sports" for games and apps at [uspto.gov](https://www.uspto.gov/trademarks/search) before you spend on branding.
 - [ ] **Test with 2–3 friends:** create a league, share the invite link, make picks, then lock and simulate a round on the Results desk. Clear the results afterward.
 
 ---

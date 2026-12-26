@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#a87300"/></linearGradient>
-<radialGradient id="m" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#d62828"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>
-<rect width="512" height="512" fill="#1747c9"/>
-<g transform="translate(96 92) scale(2.67)">
-<circle cx="60" cy="74" r="32" fill="none" stroke="url(#g)" stroke-width="13"/>
-<path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#g)" stroke="#a87300" stroke-width="1.5"/>
-<circle cx="60" cy="39" r="13" fill="url(#m)" stroke="#fff2b0" stroke-width="2.5"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#0e1d36"/><stop offset=".65" stop-color="#04070d"/><stop offset="1" stop-color="#010204"/></radialGradient></defs><rect width="512" height="512" fill="url(#bg)"/><svg x="56" y="56" width="400" height="400" viewBox="0 0 200 200">
+<defs>
+  <linearGradient id="m" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9fcff"/><stop offset=".2" stop-color="#62d9ff"/><stop offset=".5" stop-color="#0a74da"/>
+    <stop offset=".66" stop-color="#83e7ff"/><stop offset=".86" stop-color="#0757b5"/><stop offset="1" stop-color="#022a5e"/></linearGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+    <feFlood flood-color="#00c8ff" flood-opacity=".75"/><feComposite in2="b" operator="in" result="g"/>
+    <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <mask id="cut"><rect width="200" height="200" fill="#fff"/><path d="M24.0 26.0 Q29.7 115.2 72.0 194.0 Q52.6 108.7 24.0 26.0 Z M51.0 16.0 Q57.2 109.1 100.0 192.0 Q80.1 102.7 51.0 16.0 Z M79.0 10.0 Q85.2 103.1 128.0 186.0 Q108.1 96.7 79.0 10.0 Z" fill="#000"/></mask>
+  <clipPath id="gclip"><path transform="translate(10.2 181.8) scale(0.231 -0.231)" d="M424 722Q494 722 539.0 703.0Q584 684 618 657Q629 648 638 648Q657 648 663 708H686Q684 668 683.0 610.5Q682 553 682 458H659Q652 530 634.5 578.5Q617 627 567 661Q546 675 518.0 683.0Q490 691 464 691Q406 691 368.0 659.5Q330 628 307.5 577.5Q285 527 275.5 467.5Q266 408 266 352Q266 172 310.0 89.0Q354 6 427 6Q443 6 455.0 9.0Q467 12 476 18Q487 26 492.0 38.0Q497 50 497 68V168Q497 217 489.5 241.0Q482 265 460.0 274.0Q438 283 396 284V304Q419 303 452.0 302.5Q485 302 521.0 301.5Q557 301 587 301Q635 301 675.5 302.0Q716 303 741 304V284Q724 283 715.0 277.0Q706 271 703.0 253.0Q700 235 700 198V0H680Q679 17 672.0 37.0Q665 57 649 57Q641 57 626.5 53.0Q612 49 581 34Q542 15 498.5 0.5Q455 -14 412 -14Q287 -14 203.0 29.0Q119 72 77.5 153.0Q36 234 36 348Q36 460 85.5 544.0Q135 628 222.5 675.0Q310 722 424 722Z"/></clipPath>
+</defs>
+<g filter="url(#glow)"><g mask="url(#cut)"><path transform="translate(10.2 181.8) scale(0.231 -0.231)" d="M424 722Q494 722 539.0 703.0Q584 684 618 657Q629 648 638 648Q657 648 663 708H686Q684 668 683.0 610.5Q682 553 682 458H659Q652 530 634.5 578.5Q617 627 567 661Q546 675 518.0 683.0Q490 691 464 691Q406 691 368.0 659.5Q330 628 307.5 577.5Q285 527 275.5 467.5Q266 408 266 352Q266 172 310.0 89.0Q354 6 427 6Q443 6 455.0 9.0Q467 12 476 18Q487 26 492.0 38.0Q497 50 497 68V168Q497 217 489.5 241.0Q482 265 460.0 274.0Q438 283 396 284V304Q419 303 452.0 302.5Q485 302 521.0 301.5Q557 301 587 301Q635 301 675.5 302.0Q716 303 741 304V284Q724 283 715.0 277.0Q706 271 703.0 253.0Q700 235 700 198V0H680Q679 17 672.0 37.0Q665 57 649 57Q641 57 626.5 53.0Q612 49 581 34Q542 15 498.5 0.5Q455 -14 412 -14Q287 -14 203.0 29.0Q119 72 77.5 153.0Q36 234 36 348Q36 460 85.5 544.0Q135 628 222.5 675.0Q310 722 424 722Z" fill="url(#m)" stroke="#021f45" stroke-width="9" paint-order="stroke fill"/></g></g>
+<g clip-path="url(#gclip)"><path d="M24.0 26.0 Q29.7 115.2 72.0 194.0 Q52.6 108.7 24.0 26.0 Z M51.0 16.0 Q57.2 109.1 100.0 192.0 Q80.1 102.7 51.0 16.0 Z M79.0 10.0 Q85.2 103.1 128.0 186.0 Q108.1 96.7 79.0 10.0 Z" fill="none" stroke="#b5f6ff" stroke-width="2.4" stroke-linejoin="round"/></g>
+</svg></svg>

@@ -19,7 +19,7 @@ const ring = function (gem, label) {
     '<circle cx="60" cy="39" r="13" fill="url(#rm' + i + ')" stroke="#fff2b0" stroke-width="2.5"/></svg>';
 };
 const GEM = { nfl: '#2a5bd7', ncaam: '#0d8a7a', ncaaw: '#c2185b' };
-document.querySelectorAll('.lr').forEach(function (e) { e.innerHTML = ring('#d62828', 'Goated logo'); });
+document.querySelectorAll('.lr').forEach(function (e) { e.innerHTML = '<img src="icons/logo.svg" alt="Grizzly Sports logo">'; });
 if (!Store.demo) $('demo-pill').hidden = true;
 else $('tab-admin').textContent = 'Simulator';
 
@@ -223,11 +223,11 @@ function adminView() {
         '</article>';
     }).join('') + '</div>' +
     (Store.demo ? '<div class="panel" style="margin-top:20px"><h3>Start over</h3><p class="note">Clears your picks, leagues and results in this browser and restores the sample data.</p><div class="row" style="margin-top:12px"><button class="btn ' + (armReset ? 'warn' : 'line') + '" type="button" data-act="reset">' + (armReset ? 'Tap again to erase everything' : 'Reset demo') + '</button></div></div>' : '') +
-    (Store.demo ? '' : '<p class="note">Only Goated admins see this tab.</p>');
+    (Store.demo ? '' : '<p class="note">Only Grizzly Sports admins see this tab.</p>');
 }
 
 function signInView() {
-  return '<section class="signin"><div class="ringart">' + ring('#1747c9', 'Goated') + '</div>' +
+  return '<section class="signin"><div class="ringart"><img src="icons/logo.svg" alt="Grizzly Sports logo" style="width:140px;height:140px"></div>' +
     '<h1>Sign in to play</h1><p>Pick brackets for the NFL playoffs and March Madness, then compete with friends in your league. Free, with no password: we email you a sign-in link.</p>' +
     '<form id="signin-form" class="signform"><label for="si-email">Email address</label><div class="inrow"><input type="email" id="si-email" required autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit" id="si-btn">Email me a link</button></div><p class="msg" id="si-msg"></p></form>' +
     '<p class="note">By signing in you agree to the <a href="../legal/terms.html">Terms</a> and <a href="../legal/privacy.html">Privacy Policy</a>.</p></section>';
@@ -351,8 +351,8 @@ document.addEventListener('click', function (e) {
     case 'leave': Store.leaveLeague(b.dataset.l).then(function () { go('leagues'); }); break;
     case 'peek': openBracket(t, b.dataset.u, 'picks', 'league'); break;
     case 'copy': {
-      const text = Store.demo ? 'Join my Goated league! Code: ' + b.dataset.c
-        : 'Join my Goated bracket league! ' + location.origin + location.pathname + '?join=' + encodeURIComponent(b.dataset.c);
+      const text = Store.demo ? 'Join my Grizzly Sports league! Code: ' + b.dataset.c
+        : 'Join my Grizzly Sports bracket league! ' + location.origin + location.pathname + '?join=' + encodeURIComponent(b.dataset.c);
       Promise.resolve().then(function () { return navigator.clipboard.writeText(text); })
         .then(function () { say('copy-msg', 'Invite copied. Paste it in your group chat.'); })
         .catch(function () { say('copy-msg', 'Copy didn\u2019t work here. Send this code: ' + b.dataset.c); });
@@ -371,7 +371,7 @@ app.addEventListener('submit', function (e) {
   Store.signIn(email).then(function (r) {
     $('si-btn').disabled = false;
     if (r && r.error) say('si-msg', r.error, true);
-    else say('si-msg', 'Check your inbox for a sign-in link from Goated. Open it on this device.');
+    else say('si-msg', 'Check your inbox for a sign-in link from Grizzly Sports. Open it on this device.');
   });
 });
 
@@ -417,7 +417,7 @@ const start = function (d) {
     if (!ui.who) ui.who = MYID();
     render(); tryJoin();
   }).catch(function (e) {
-    app.innerHTML = '<div class="panel"><h3>Goated couldn’t load</h3><p class="msg err"></p><p class="note">Reload the page to try again.</p></div>';
+    app.innerHTML = '<div class="panel"><h3>Grizzly Sports couldn’t load</h3><p class="msg err"></p><p class="note">Reload the page to try again.</p></div>';
     app.querySelector('.msg').textContent = e.message;
   });
 };

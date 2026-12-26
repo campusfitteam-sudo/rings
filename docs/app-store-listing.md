@@ -1,8 +1,8 @@
 # App store listing (for later)
 
-Goated already works on phones: players can open the site and choose **Add to Home Screen**, and it opens full screen with its own icon. Real App Store and Google Play apps can come later by wrapping the same code with a tool like Capacitor. Accounts cost $99 a year for Apple and $25 once for Google. When you get there, here's ready-to-use listing text.
+Grizzly Sports already works on phones: players can open the site and choose **Add to Home Screen**, and it opens full screen with its own icon. Real App Store and Google Play apps can come later by wrapping the same code with a tool like Capacitor. Accounts cost $99 a year for Apple and $25 once for Google. When you get there, here's ready-to-use listing text.
 
-**App name:** Goated: Brackets & Fantasy
+**App name:** Grizzly Sports: Brackets & Fantasy
 
 **Subtitle (Apple, 30 characters max):** Brackets for every sport
 
@@ -12,7 +12,7 @@ Goated already works on phones: players can open the site and choose **Add to Ho
 
 > Win the whole sports year, not just one season.
 >
-> Goated is free bracket picks for the NFL playoffs and men's and women's March Madness, all in one league with your friends.
+> Grizzly Sports is free bracket picks for the NFL playoffs and men's and women's March Madness, all in one league with your friends.
 >
 > • Fill out brackets in a few taps. Winners move on automatically.
 > • Create a league and send the invite link to your group chat.
@@ -25,7 +25,7 @@ Goated already works on phones: players can open the site and choose **Add to Ho
 >
 > Season-long fantasy for every major sport is coming next.
 >
-> Goated is not affiliated with the NFL or the NCAA.
+> Grizzly Sports is not affiliated with the NFL or the NCAA.
 
 **Keywords (Apple, 100 characters max):** bracket,march madness,nfl playoffs,pick em,fantasy,ncaa,tournament,league,friends,sports picks
 
