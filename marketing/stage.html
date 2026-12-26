@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rings video stage</title>
+<!-- Records marketing videos: open with ?f=v (1080x1920) or ?f=h (1920x1080).
+     It runs the real app in a frame and taps through it on a timeline. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:#1747c9;overscroll-behavior:none}
+body{font-family:Barlow,sans-serif;color:#fff}
+#stage{position:relative;overflow:hidden;background:#1747c9}
+.v #stage{width:1080px;height:1920px}
+.h #stage{width:1920px;height:1080px}
+#stage::before{content:"";position:absolute;width:1600px;height:1600px;border-radius:50%;right:-700px;bottom:-800px;background:radial-gradient(circle,rgba(255,255,255,.14),rgba(255,255,255,0) 62%)}
+#stage::after{content:"";position:absolute;width:900px;height:900px;border-radius:50%;left:-500px;top:-450px;border:70px solid rgba(245,184,0,.08)}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;margin:0;line-height:1}
+
+/* captions */
+#cap{position:absolute;z-index:3;transition:opacity .35s,transform .35s}
+#cap.out{opacity:0;transform:translateY(24px)}
+#cap .k{display:inline-block;background:#f5b800;color:#1a1300;font-weight:700;border-radius:999px;padding:8px 22px;margin-bottom:22px}
+#cap p{color:#dbe5ff;margin:18px 0 0}
+.v #cap{left:70px;right:70px;top:120px;text-align:left}
+.v #cap h1{font-size:96px}
+.v #cap p{font-size:42px}
+.v #cap .k{font-size:34px}
+.h #cap{left:100px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
+.h #cap h1{font-size:88px}
+.h #cap p{font-size:36px}
+.h #cap .k{font-size:30px;align-self:flex-start}
+
+/* device */
+#device{position:absolute;z-index:2;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+#device.out{opacity:0;transform:translateY(160px)}
+.phone{background:#0b0d12;border-radius:96px;padding:22px;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 4px #30343d;position:relative}
+.phone::after{content:"";position:absolute;top:38px;left:50%;transform:translateX(-50%);width:200px;height:40px;border-radius:24px;background:#0b0d12;z-index:2}
+.phone .scr{width:741px;height:1520px;border-radius:76px;overflow:hidden;position:relative;background:#f4f6fb}
+.phone iframe{width:390px;height:800px;border:0;transform:scale(1.9);transform-origin:0 0;position:absolute;left:0;top:0}
+.v #device{left:139px;top:640px}
+.laptop .scr{width:1100px;height:688px;background:#f4f6fb;overflow:hidden;position:relative;border-radius:6px}
+.laptop .lid{background:#0b0d12;border-radius:28px 28px 0 0;padding:22px 22px 14px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.laptop .base{height:26px;background:linear-gradient(#d4d8e2,#8d94a4);border-radius:0 0 26px 26px;margin:0 -50px}
+.laptop iframe{width:1280px;height:800px;border:0;transform:scale(.859375);transform-origin:0 0;position:absolute;left:0;top:0}
+.h #device{right:90px;top:170px}
+
+/* tap marker */
+#tap{position:absolute;z-index:5;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(245,184,0,.45);border:6px solid #f5b800;opacity:0;transform:scale(.4);pointer-events:none;transition:left .32s cubic-bezier(.3,.7,.3,1),top .32s cubic-bezier(.3,.7,.3,1)}
+#tap.hit{animation:hit .42s ease-out}
+@keyframes hit{0%{opacity:1;transform:scale(1.15)}60%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.4)}}
+.h #tap{width:70px;height:70px;margin:-35px 0 0 -35px;border-width:5px}
+
+/* full-screen scenes */
+.scene{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px;background:#1747c9;transition:opacity .45s}
+.scene.out{opacity:0;pointer-events:none}
+.scene .line{opacity:0;transform:translateY(40px);transition:opacity .45s,transform .45s}
+.scene .line.in{opacity:1;transform:none}
+.v .scene h1{font-size:150px}
+.h .scene h1{font-size:150px}
+.scene h1 em{font-style:normal;color:#f5b800}
+.ringpop{width:300px;margin:0 auto 40px;transform:scale(.2) rotate(-25deg);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.ringpop.in{transform:none;opacity:1}
+.ringpop svg,.rings3 svg{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.3))}
+.rings3{display:flex;align-items:flex-end;justify-content:center;gap:30px;margin-bottom:50px}
+.rings3 span{width:200px;transform:translateY(60px);opacity:0;transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+.rings3 span:nth-child(2){width:280px}
+.rings3 span.in{transform:none;opacity:1}
+.brand{display:flex;align-items:center;gap:20px;justify-content:center;font:800 130px "Barlow Condensed",sans-serif}
+.brand span{width:130px}
+.end p{font-size:46px;color:#dbe5ff;margin:26px 0 0}
+.chips{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.chips b{background:rgba(0,0,0,.22);border-radius:999px;padding:12px 28px;font-size:36px;font-weight:600}
+.cta{display:inline-block;margin-top:56px;background:#f5b800;color:#1a1300;border-radius:999px;padding:26px 60px;font:700 52px Barlow,sans-serif}
+.h .end p{font-size:40px}.h .chips b{font-size:30px}.h .cta{font-size:44px;margin-top:44px}
+.h .rings3 span{width:150px}.h .rings3 span:nth-child(2){width:210px}.h .brand{font-size:110px}.h .brand span{width:110px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cap" class="out"><span class="k" id="capK"></span><h1 id="capH"></h1><p id="capP"></p></div>
+  <div id="device" class="out"></div>
+  <div id="tap"></div>
+
+  <section class="scene" id="intro">
+    <div class="ringpop" id="introRing"></div>
+    <h1 class="line" id="l1">Your group chat thinks they know ball.</h1>
+    <h1 class="line" id="l2" style="margin-top:30px"><em>Prove it.</em></h1>
+  </section>
+
+  <section class="scene end out" id="end">
+    <div class="rings3"><span data-gem="#2a5bd7"></span><span data-gem="#0d8a7a"></span><span data-gem="#c2185b"></span></div>
+    <div class="brand line"><span id="logoRing"></span>Rings</div>
+    <p class="line">Free brackets for every big tournament.</p>
+    <div class="chips line"><b>NFL playoffs</b><b>March Madness</b><b>No betting</b></div>
+    <div class="line"><span class="cta" id="ctaText">Play free · link in bio</span></div>
+  </section>
+</div>
+
+<script>
+{
+const P = new URLSearchParams(location.search);
+const F = P.get('f') === 'h' ? 'h' : 'v';
+document.documentElement.className = F;
+if (P.get('cta')) document.getElementById('ctaText').textContent = P.get('cta');
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+let uid = 0;
+const ring = gem => { const i = uid++; return `<svg viewBox="0 0 120 120"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#a87300"/></linearGradient><radialGradient id="m${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${gem}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><circle cx="60" cy="74" r="32" fill="none" stroke="url(#g${i})" stroke-width="13"/><path d="M30 30 Q60 14 90 30 L94 52 Q60 66 26 52 Z" fill="url(#g${i})" stroke="#a87300" stroke-width="1.5"/><path d="M34 33 Q60 20 86 33" fill="none" stroke="#fff6cc" stroke-width="2" opacity=".8"/><circle cx="60" cy="39" r="13" fill="url(#m${i})" stroke="#fff2b0" stroke-width="2.5"/></svg>`; };
+$('introRing').innerHTML = ring('#d62828');
+$('logoRing').innerHTML = ring('#d62828');
+document.querySelectorAll('.rings3 span').forEach(s => s.innerHTML = ring(s.dataset.gem));
+
+// Device frame with the real app inside
+$('device').innerHTML = F === 'v'
+  ? '<div class="phone"><div class="scr"><iframe id="app" src="../app/"></iframe></div></div>'
+  : '<div class="laptop"><div class="lid"><div class="scr"><iframe id="app" src="../app/"></iframe></div></div><div class="base"></div></div>';
+const frame = $('app');
+// Never let the stage itself scroll (focus or scrolling inside the app can push it).
+const pin = () => { if (scrollX || scrollY) scrollTo(0, 0); for (const e of [document.documentElement, document.body, $('stage'), $('device')]) { if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } } };
+addEventListener('scroll', pin, true);
+setInterval(pin, 30);
+const SCALE = F === 'v' ? 1.9 : 0.859375;
+const W = () => frame.contentWindow;
+const D = () => frame.contentDocument;
+
+const caption = async (k, h, p) => {
+  $('cap').classList.add('out'); await wait(300);
+  $('capK').textContent = k; $('capH').textContent = h; $('capP').textContent = p;
+  $('cap').classList.remove('out');
+};
+
+// Move the tap marker onto an element in the app, then click it.
+const tap = async (sel, nth = 0, pause = 340) => {
+  const els = typeof sel === 'string' ? D().querySelectorAll(sel) : [sel];
+  const el = els[nth];
+  if (!el) throw new Error('No element ' + sel + ' #' + nth);
+  const r0 = el.getBoundingClientRect(), vh = W().innerHeight;
+  if (r0.top < 90 || r0.bottom > vh - 20) { W().scrollTo({ top: W().scrollY + r0.top - vh / 2, behavior: 'smooth' }); await wait(450); }
+  const r = el.getBoundingClientRect(), f = frame.getBoundingClientRect(), s = $('stage').getBoundingClientRect();
+  const t = $('tap');
+  t.style.left = (f.left - s.left + (r.left + r.width / 2) * SCALE) + 'px';
+  t.style.top = (f.top - s.top + (r.top + r.height / 2) * SCALE) + 'px';
+  await wait(330);
+  t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit');
+  await wait(120);
+  el.click();
+  await wait(pause);
+};
+const scrollApp = async y => { W().scrollTo({ top: y, behavior: 'smooth' }); await wait(600); };
+
+async function run() {
+  await new Promise(r => frame.complete || frame.contentDocument?.readyState === 'complete' ? r() : frame.addEventListener('load', r));
+  await document.fonts.ready;
+  await wait(900);
+  window.__start = performance.now();
+
+  // Intro
+  $('introRing').classList.add('in'); await wait(300);
+  $('l1').classList.add('in'); await wait(1200);
+  $('l2').classList.add('in'); await wait(1100);
+  $('intro').classList.add('out');
+
+  // NFL picks
+  $('device').classList.remove('out');
+  await caption('NFL playoffs', 'Pick the playoffs in a minute.', 'Real seeds. Tap a team, it moves on.');
+  await wait(450);
+  await tap('[data-act=open][data-t=nfl]', 0, 700);
+  await scrollApp(F === 'v' ? 430 : 250);
+  const col = n => D().querySelectorAll('.col')[n];
+  for (const i of [0, 3, 4]) await tap(col(0).querySelectorAll('button.tm')[i]);
+  await tap(col(1).querySelectorAll('button.tm')[0]);
+  await tap(col(1).querySelectorAll('button.tm')[3]);
+  await tap(col(2).querySelectorAll('button.tm')[0], 0, 600);
+  await caption('NFL playoffs', 'Short on time?', 'Fill the rest with favorites.');
+  await tap('[data-act=fav]', 0, 500);
+  await scrollApp(0);
+  await wait(700);
+
+  // March Madness
+  await caption('March Madness', "Men's and women's brackets.", 'Both get a ring.');
+  await tap('[data-act=back]', 0, 500);
+  await tap('[data-act=open][data-t=ncaaw]', 0, 700);
+  await scrollApp(F === 'v' ? 560 : 330);
+  const c0 = () => D().querySelectorAll('.col')[0].querySelectorAll('button.tm');
+  for (const i of [0, 2, 5, 6]) await tap(c0()[i], 0, 260);
+  await wait(300);
+
+  // League
+  const S = W().Store, B = W().Bracket;
+  ['nfl'].forEach(id => { const t = S.tournament(id); S.setLocked(id, true); S.setResults(id, B.fill(t, {}, 'sim', 'all', B.rng(7))); });
+  await caption('Leagues', 'One league. Every tournament.', 'Send one link. Win the ring.');
+  await tap('#tab-leagues', 0, 500);
+  await tap('.lc', 0, 700);
+  await scrollApp(F === 'v' ? 260 : 0);
+  await wait(1500);
+
+  // End card
+  $('cap').classList.add('out');
+  $('end').classList.remove('out');
+  await wait(300);
+  const spans = document.querySelectorAll('.rings3 span');
+  for (const s of spans) { s.classList.add('in'); await wait(160); }
+  for (const l of document.querySelectorAll('#end .line')) { l.classList.add('in'); await wait(220); }
+  await wait(2400);
+  window.__end = performance.now();
+  window.__done = true;
+}
+run().catch(e => { window.__error = e.message; window.__done = true; });
+}
+</script>
+</body>
+</html>
