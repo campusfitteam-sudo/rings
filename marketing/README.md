@@ -1,6 +1,8 @@
 # Rings marketing videos
 
-**Current ad: `stage3.html` + `timeline3.json`** (leagues with friends, every sport). Built with `tools/vo3.py` (Kokoro TTS, voice af_heart), `tools/music3.py` (original beat timed to the voiceover) and `tools/rec3.js` (record + mix).
+**Current ad: `stage4.html` + `timeline4.json`** ("Every group chat has a Jake"): built with `tools/vo4.py`, `tools/music3.py`, `tools/sfx.py` (sound effects from the stage's event log) and `tools/rec4.js`.
+
+Previous ad: `stage3.html` + `timeline3.json` (leagues with friends, every sport). Built with `tools/vo3.py` (Kokoro TTS, voice af_heart), `tools/music3.py` (original beat timed to the voiceover) and `tools/rec3.js` (record + mix).
 
 Older cuts:
 
